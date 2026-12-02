@@ -1,0 +1,17 @@
+<?php
+// Copier ce fichier sous le nom mysql.php dans royal-impact-data, hors public_html.
+return [
+    'db' => [
+        'host' => 'localhost',
+        'port' => 3306,
+        // En local avec XAMPP, renseigner socket pour utiliser son instance MariaDB.
+        // 'socket' => '/Applications/XAMPP/xamppfiles/var/mysql/mysql.sock',
+        'database' => 'u123456789_royal_impact',
+        'username' => 'u123456789_ri_app',
+        'password' => '',
+    ],
+    'public_url' => '',
+    // Facultatif. Générer une valeur aléatoire de 64 caractères hexadécimaux
+    // pour activer la création du premier administrateur sur le site HTTPS.
+    'setup_token' => '',
+];

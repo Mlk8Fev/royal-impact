@@ -1,0 +1,11 @@
+# Fichiers propres au poste de travail
+.DS_Store
+.claude/
+error_log
+.env
+.env.*
+config/*
+!config/mysql.php.example
+
+# Photo retirée de la présentation de Bingerville
+images/presentations/bingerville/photo-04.webp

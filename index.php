@@ -10,7 +10,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="css/bootstrap-icons.css" rel="stylesheet">
 
   <style>
@@ -45,7 +45,7 @@
       background: var(--navy);
       color: var(--text);
       font-family: var(--body);
-      overflow-x: hidden;
+      overflow-x: clip;
       line-height: 1.65;
     }
 
@@ -135,135 +135,6 @@
       animation: spin .85s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* ============================================================
-       NAVBAR
-    ============================================================ */
-    #nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 200;
-      padding: 22px 0;
-      transition: background .3s, padding .3s, border-color .3s;
-    }
-    #nav.stuck {
-      background: rgba(9,9,26,.88);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      padding: 14px 0;
-      border-bottom: 1px solid var(--glass-b);
-    }
-    .nav-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .nav-logo img {
-      width: 40px; height: 40px;
-      object-fit: contain;
-    }
-    .nav-logo b {
-      font-family: var(--disp);
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-    }
-    .nav-links a {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-      color: rgba(238,236,248,.65);
-      position: relative;
-      transition: color .2s;
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -4px; left: 0; right: 0;
-      height: 1px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transition: transform .2s;
-    }
-    .nav-links a:hover { color: var(--gold); }
-    .nav-links a:hover::after { transform: scaleX(1); }
-
-    .btn-join {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--gold);
-      color: var(--navy);
-      font-family: var(--disp);
-      font-weight: 700;
-      font-size: 13px;
-      padding: 10px 22px;
-      border-radius: 100px;
-      transition: background .2s, transform .2s, box-shadow .2s;
-      white-space: nowrap;
-    }
-    .btn-join:hover {
-      background: var(--gold-light);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(227,184,113,.3);
-    }
-
-    /* Hamburger */
-    .ham {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      padding: 4px;
-    }
-    .ham span {
-      display: block;
-      width: 24px; height: 2px;
-      background: var(--text);
-      border-radius: 2px;
-      transition: all .3s;
-    }
-
-    /* Mobile overlay */
-    #mob {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 190;
-      background: var(--navy-2);
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 36px;
-    }
-    #mob.open { display: flex; }
-    #mob a {
-      font-family: var(--disp);
-      font-size: 26px;
-      font-weight: 700;
-      transition: color .2s;
-    }
-    #mob a:hover { color: var(--gold); }
-    .mob-x {
-      position: absolute;
-      top: 24px; right: 28px;
-      font-size: 34px;
-      cursor: pointer;
-      color: var(--muted);
-      line-height: 1;
-    }
 
     /* ============================================================
        HERO
@@ -694,8 +565,7 @@
     }
     .zones-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: auto auto;
+      grid-template-columns: repeat(3, 1fr);
       gap: 14px;
     }
 
@@ -915,8 +785,6 @@
     }
 
     @media (max-width: 768px) {
-      .nav-links, .btn-join { display: none; }
-      .ham { display: flex; }
       .sp { padding: 80px 0; }
       .proj-grid { grid-template-columns: 1fr; }
       .gal-grid { grid-template-columns: repeat(2, 1fr); }
@@ -934,57 +802,21 @@
       .gal-grid { grid-template-columns: 1fr; }
       .join-btns { flex-direction: column; align-items: center; }
       .hero-actions { flex-direction: column; }
-      .btn-g, .btn-o, .btn-wa, .btn-join { width: 100%; justify-content: center; }
+      .btn-g, .btn-o, .btn-wa { width: 100%; justify-content: center; }
     }
   </style>
+  <link rel="stylesheet" href="css/royal-impact.css?v=2">
+  <link rel="stylesheet" href="css/navigation.css?v=2">
+  <script src="js/navigation.js" defer></script>
 </head>
-<body>
+<body class="home-page">
 
 <!-- ==================== PRELOADER ==================== -->
 <div id="pre">
   <div class="pre-ring"></div>
 </div>
 
-<!-- ==================== MOBILE MENU ==================== -->
-<div id="mob">
-  <span class="mob-x" id="mob-x">&times;</span>
-  <a href="#hero"     onclick="closeMob()">Accueil</a>
-  <a href="#about"    onclick="closeMob()">À Propos</a>
-  <a href="#projects" onclick="closeMob()">Projets</a>
-  <a href="#zones"    onclick="closeMob()">Zones d'Impact</a>
-  <a href="#join"     onclick="closeMob()">Nous Rejoindre</a>
-  <a href="ADN.html"  onclick="closeMob()">ONG Arche de Noé</a>
-  <a href="https://chat.whatsapp.com/EZkCDRBq8yf1sJXK7z80JJ" class="btn-g" style="margin-top:12px;" onclick="closeMob()">
-    <i class="bi bi-whatsapp"></i> Rejoindre
-  </a>
-</div>
-
-<!-- ==================== NAV ==================== -->
-<nav id="nav">
-  <div class="container">
-    <div class="nav-row">
-      <a href="#hero" class="nav-logo">
-        <img src="images/1blanc.png" alt="Royal Impact">
-        <b>Royal Impact</b>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#hero">Accueil</a></li>
-        <li><a href="#about">À Propos</a></li>
-        <li><a href="#projects">Projets</a></li>
-        <li><a href="#zones">Zones d'Impact</a></li>
-        <li><a href="ADN.html">Arche de Noé</a></li>
-      </ul>
-      <div style="display:flex;align-items:center;gap:14px;">
-        <a href="https://chat.whatsapp.com/EZkCDRBq8yf1sJXK7z80JJ" class="btn-join">
-          <i class="bi bi-whatsapp"></i> Nous Rejoindre
-        </a>
-        <div class="ham" id="ham">
-          <span></span><span></span><span></span>
-        </div>
-      </div>
-    </div>
-  </div>
-</nav>
+<?php require __DIR__ . '/includes/site-navigation.php'; ?>
 
 <!-- ==================== HERO ==================== -->
 <section id="hero">
@@ -997,17 +829,17 @@
       <div class="hero-text">
         <div class="hero-badge">Because Christian is the New Trend</div>
         <h1 class="hero-h1">
-          Bienvenue à<br>
+          <span class="hero-welcome">Bienvenue à</span>
           <span class="hi">Royal Impact</span>
         </h1>
         <p class="hero-sub">
           Une famille de Jeunes Christ-Authentiques portant le message de l'Évangile dans les nations, par la parole, la prière et l'action.
         </p>
         <div class="hero-actions">
-          <a href="#about" class="btn-g">Découvrir <i class="bi bi-arrow-right"></i></a>
-          <a href="https://chat.whatsapp.com/EZkCDRBq8yf1sJXK7z80JJ" class="btn-o">
+          <a href="https://chat.whatsapp.com/EZkCDRBq8yf1sJXK7z80JJ" class="btn-g">
             <i class="bi bi-whatsapp"></i> Rejoindre la famille
           </a>
+          <a href="#about" class="btn-o">Découvrir <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
 
@@ -1097,8 +929,8 @@
         <img src="images/ADN.PNG" class="proj-logo" alt="Arche de Noé">
         <h3>Arche de Noé</h3>
         <p>ADN est un système de partenariat financier destiné à toutes les zones d'influence de Royal Impact ainsi qu'au grand public. Il sert à organiser les programmes et à poser des actions sociales concrètes.</p>
-        <a href="ADN.html" class="proj-link">Voir le projet <i class="bi bi-arrow-right"></i></a><br><br>
-        <a href="fairedon.html" class="proj-link" style="color:var(--muted);font-size:12px;">Semer dans Arche de Noé <i class="bi bi-arrow-right"></i></a>
+        <a href="ADN.php" class="proj-link">Voir le projet <i class="bi bi-arrow-right"></i></a><br><br>
+        <a href="fairedon.php" class="proj-link" style="color:var(--muted);font-size:12px;">Semer dans Arche de Noé <i class="bi bi-arrow-right"></i></a>
       </div>
 
       <div class="proj-card reveal d2">
@@ -1138,7 +970,8 @@
         <h2 class="sec-title">Nos Zones<br><span class="gold">d'Impact</span></h2>
       </div>
       <div class="reveal-right">
-        <p class="sec-sub">Royal Impact est présent dans plus de 15 zones à travers le monde, portant le message de l'Évangile aux quatre coins de la terre avec la puissance de la foi.</p>
+        <p class="sec-sub">Découvre les équipes de Royal Impact et leurs actions en Afrique, en Europe et en Amérique du Nord.</p>
+        <a class="btn-o zone-directory-link" href="zones.php">Découvrir les zones d’impact</a>
       </div>
     </div>
     <div class="zones-grid">
@@ -1146,48 +979,34 @@
         <img src="images/CIV.png" alt="Côte d'Ivoire">
         <div class="zone-info">
           <h4>Côte d'Ivoire</h4>
-          <p>Abidjan-Sud · Abidjan-Nord · Bingerville · Sud-Comoé · Yamoussoukro</p>
+          <p>Abidjan Sud · Abidjan Nord · Bingerville · Sud-Comoé · Yamoussoukro · Yopougon</p>
         </div>
       </div>
       <div class="zone reveal d2">
-        <img src="images/France.png" alt="France">
+        <img src="images/France.png" alt="" loading="lazy">
         <div class="zone-info">
           <h4>France</h4>
-          <p>Paris · Lille</p>
         </div>
       </div>
       <div class="zone reveal d3">
-        <img src="images/Canada.jpg" alt="Canada">
+        <img src="images/Senegall.png" alt="" loading="lazy">
         <div class="zone-info">
-          <h4>Canada</h4>
-          <p>Ottawa · Montréal</p>
-        </div>
-      </div>
-      <div class="zone reveal d2">
-        <img src="images/USA.jpg" alt="États-Unis">
-        <div class="zone-info">
-          <h4>États-Unis</h4>
-        </div>
-      </div>
-      <div class="zone reveal d3">
-        <img src="images/Senegall.png" alt="Sénégal">
-        <div class="zone-info">
-          <h4>Sénégal</h4>
-          <p>Dakar · Thiès</p>
+          <h4>Dakar</h4>
+          <p>Sénégal</p>
         </div>
       </div>
       <div class="zone reveal d4">
-        <img src="images/Maroc.png" alt="Maroc">
+        <img src="images/presentations/lome-ouaga/logo.webp" alt="" loading="lazy">
         <div class="zone-info">
-          <h4>Maroc</h4>
-          <p>Casablanca · Marrakech</p>
+          <h4>Lomé–Ouaga</h4>
+          <p>Togo et Burkina Faso</p>
         </div>
       </div>
       <div class="zone reveal d5">
-        <img src="images/Monde.jpg" alt="Ici et Ailleurs">
+        <img src="images/Canada.jpg" alt="" loading="lazy">
         <div class="zone-info">
-          <h4>Ici &amp; Ailleurs</h4>
-          <p>Allemagne · Inde · Corée · Congo · Haïti</p>
+          <h4>North America</h4>
+          <p>Canada et États-Unis</p>
         </div>
       </div>
     </div>
@@ -1226,10 +1045,10 @@
         <a href="https://chat.whatsapp.com/EZkCDRBq8yf1sJXK7z80JJ" class="btn-wa">
           <i class="bi bi-whatsapp"></i> Rejoindre via WhatsApp
         </a>
-        <a href="biblio.html" class="btn-o">
+        <a href="biblio.php" class="btn-o">
           <i class="bi bi-book-fill"></i> Bibliothèque Royale
         </a>
-        <a href="semerRI.html" class="btn-o">
+        <a href="semerRI.php" class="btn-o">
           <i class="bi bi-coin"></i> Semer dans Royal Impact
         </a>
       </div>
@@ -1260,10 +1079,11 @@
       <nav class="footer-nav">
         <a href="#about">À Propos</a>
         <a href="#projects">Projets</a>
-        <a href="#zones">Zones d'Impact</a>
-        <a href="ADN.html">Arche de Noé</a>
-        <a href="biblio.html">Bibliothèque</a>
-        <a href="semerRI.html">Faire un Don</a>
+        <a href="zones.php">Zones d’impact</a>
+        <a href="ADN.php">Arche de Noé</a>
+        <a href="biblio.php">Bibliothèque</a>
+        <a href="semerRI.php">Faire un Don</a>
+        <?php require __DIR__ . '/includes/admin-footer-link.php'; ?>
       </nav>
       <p class="footer-copy">© 2024 Royal Impact — Tous droits réservés.</p>
     </div>
@@ -1287,20 +1107,6 @@
     s.style.setProperty('--dl', (Math.random()*4).toFixed(1)+'s');
     sc.appendChild(s);
   }
-
-  /* --- Navbar sticky --- */
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('stuck', window.scrollY > 60);
-  }, { passive: true });
-
-  /* --- Mobile menu --- */
-  const mob    = document.getElementById('mob');
-  const ham    = document.getElementById('ham');
-  const mobX   = document.getElementById('mob-x');
-  ham.addEventListener('click',  () => mob.classList.add('open'));
-  mobX.addEventListener('click', () => mob.classList.remove('open'));
-  function closeMob() { mob.classList.remove('open'); }
 
   /* --- Reveal on scroll --- */
   const revEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');

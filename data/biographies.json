@@ -1,0 +1,742 @@
+{
+  "zones": {
+    "abidjan-nord": {
+      "title": "Abidjan Nord",
+      "group": "Côte d’Ivoire",
+      "lead": "Royal Impact Abidjan Nord rassemble des jeunes chrétiens d’Abobo, d’Adjamé, d’Anyama, d’Angré, des Deux-Plateaux, de Cocody, de la Riviera et des autres quartiers du nord d’Abidjan.",
+      "bio": [
+        "La zone œuvre auprès de la jeunesse par l’annonce de l’Évangile, la prière et des sorties qui rapprochent les jeunes autour de leur foi."
+      ],
+      "facts": [
+        [
+          "Membres actifs",
+          "Plus de 70"
+        ],
+        [
+          "Familles d’impact",
+          "7"
+        ]
+      ],
+      "team": [
+        [
+          "Christ Edem Brou",
+          "Leader principal"
+        ],
+        [
+          "Kady Angeline Marochet",
+          "Co-leader"
+        ]
+      ],
+      "families": [
+        [
+          "Amour",
+          11
+        ],
+        [
+          "Bonté",
+          10
+        ],
+        [
+          "Douceur",
+          10
+        ],
+        [
+          "Fidélité",
+          9
+        ],
+        [
+          "Joie",
+          10
+        ],
+        [
+          "Paix",
+          9
+        ],
+        [
+          "Patience",
+          11
+        ]
+      ],
+      "photos": [
+        {
+          "src": "images/presentations/abidjan-nord/photo-01.webp",
+          "width": 1080,
+          "height": 810,
+          "alt": "Rencontre de Royal Impact Abidjan Nord"
+        },
+        {
+          "src": "images/presentations/abidjan-nord/photo-02.webp",
+          "width": 1080,
+          "height": 609,
+          "alt": "Rencontre de Royal Impact Abidjan Nord"
+        },
+        {
+          "src": "images/presentations/abidjan-nord/photo-03.webp",
+          "width": 1080,
+          "height": 810,
+          "alt": "Rencontre de Royal Impact Abidjan Nord"
+        },
+        {
+          "src": "images/presentations/abidjan-nord/photo-04.webp",
+          "width": 1080,
+          "height": 810,
+          "alt": "Rencontre de Royal Impact Abidjan Nord"
+        },
+        {
+          "src": "images/presentations/abidjan-nord/photo-05.webp",
+          "width": 1080,
+          "height": 810,
+          "alt": "Rencontre de Royal Impact Abidjan Nord"
+        },
+        {
+          "src": "images/presentations/abidjan-nord/photo-06.webp",
+          "width": 1200,
+          "height": 800,
+          "alt": "Rencontre de Royal Impact Abidjan Nord"
+        },
+        {
+          "src": "images/presentations/abidjan-nord/photo-07.webp",
+          "width": 810,
+          "height": 1080,
+          "alt": "Rencontre de Royal Impact Abidjan Nord"
+        }
+      ]
+    },
+    "abidjan-sud": {
+      "title": "Abidjan Sud",
+      "group": "Côte d’Ivoire",
+      "lead": "Royal Impact Abidjan Sud rassemble les jeunes de Treichville, Marcory, Koumassi et Port-Bouët autour de l’annonce de l’Évangile.",
+      "bio": [
+        "Sa vision est de faire de la jeune génération un témoignage du salut de Jésus dans les nations. La zone s’organise en quatre familles d’impact."
+      ],
+      "facts": [
+        [
+          "Membres recensés",
+          "142"
+        ],
+        [
+          "Familles d’impact",
+          "4"
+        ]
+      ],
+      "team": [
+        [
+          "Malick Fadika",
+          "Leader principal"
+        ],
+        [
+          "Ariane Kouadio",
+          "Co-leader"
+        ],
+        [
+          "Marc Kitiboua",
+          "Co-leader"
+        ]
+      ],
+      "families": [
+        [
+          "Melchisedeck",
+          30
+        ],
+        [
+          "Daniel",
+          23
+        ],
+        [
+          "Elyon",
+          12
+        ],
+        [
+          "Esther",
+          19
+        ]
+      ],
+      "whatsapp": "https://chat.whatsapp.com/GkZto2i3F49JeXpNb4Snpk",
+      "logo": {
+        "src": "images/presentations/abidjan-sud/logo.webp",
+        "width": 640,
+        "height": 640,
+        "alt": "Logo Royal Impact Abidjan Sud"
+      },
+      "photos": [
+        {
+          "src": "images/presentations/abidjan-sud/photo-01.webp",
+          "width": 1080,
+          "height": 810,
+          "alt": "Rencontre de Royal Impact Abidjan Sud"
+        },
+        {
+          "src": "images/presentations/abidjan-sud/photo-02.webp",
+          "width": 1080,
+          "height": 810,
+          "alt": "Rencontre de Royal Impact Abidjan Sud"
+        },
+        {
+          "src": "images/presentations/abidjan-sud/photo-03.webp",
+          "width": 1200,
+          "height": 799,
+          "alt": "Rencontre de Royal Impact Abidjan Sud"
+        },
+        {
+          "src": "images/presentations/abidjan-sud/photo-04.webp",
+          "width": 1200,
+          "height": 900,
+          "alt": "Rencontre de Royal Impact Abidjan Sud"
+        },
+        {
+          "src": "images/presentations/abidjan-sud/photo-05.webp",
+          "width": 1200,
+          "height": 675,
+          "alt": "Rencontre de Royal Impact Abidjan Sud"
+        },
+        {
+          "src": "images/presentations/abidjan-sud/photo-06.webp",
+          "width": 1200,
+          "height": 900,
+          "alt": "Rencontre de Royal Impact Abidjan Sud"
+        }
+      ]
+    },
+    "bingerville": {
+      "title": "Bingerville",
+      "group": "Côte d’Ivoire",
+      "lead": "La zone de Bingerville rassemble les membres de Royal Impact dans le secteur qui s’étend de l’échangeur du Nouveau Camp à la nouvelle gare.",
+      "bio": [
+        "La présentation de la zone recense 122 membres réunis autour de quatre familles."
+      ],
+      "facts": [
+        [
+          "Membres recensés",
+          "122"
+        ],
+        [
+          "Familles d’impact",
+          "4"
+        ]
+      ],
+      "team": [
+        [
+          "Paul-Emmanuel Koutouan",
+          "Leader"
+        ],
+        [
+          "Rich Emmanuel Tahia",
+          "Leader"
+        ],
+        [
+          "Marie-Fredérique Abe",
+          "Co-leader"
+        ]
+      ],
+      "logo": {
+        "src": "images/presentations/bingerville/logo.webp",
+        "width": 660,
+        "height": 660,
+        "alt": "Logo Royal Impact Bingerville"
+      },
+      "photos": [
+        {
+          "src": "images/presentations/bingerville/photo-01.webp",
+          "width": 1161,
+          "height": 866,
+          "alt": "Rencontre de Royal Impact Bingerville"
+        },
+        {
+          "src": "images/presentations/bingerville/photo-02.webp",
+          "width": 1170,
+          "height": 863,
+          "alt": "Rencontre de Royal Impact Bingerville"
+        },
+        {
+          "src": "images/presentations/bingerville/photo-03.webp",
+          "width": 964,
+          "height": 1200,
+          "alt": "Rencontre de Royal Impact Bingerville"
+        }
+      ]
+    },
+    "sud-comoe": {
+      "title": "Sud-Comoé",
+      "group": "Côte d’Ivoire",
+      "lead": "La zone d’impact Sud-Comoé réunit quatre familles de Royal Impact.",
+      "facts": [
+        [
+          "Familles d’impact",
+          "4"
+        ]
+      ],
+      "team": [
+        [
+          "Séverin Saviour",
+          "Leader"
+        ],
+        [
+          "Olivia Ago",
+          "Co-leader"
+        ]
+      ],
+      "families": [
+        [
+          "Prospérité",
+          15
+        ],
+        [
+          "La Promesse",
+          17
+        ],
+        [
+          "Compassion",
+          7
+        ],
+        [
+          "Galates",
+          11
+        ]
+      ],
+      "photos": [
+        {
+          "src": "images/presentations/sud-comoe/photo-01.webp",
+          "width": 1080,
+          "height": 810,
+          "alt": "Rencontre de Royal Impact Sud-Comoé"
+        },
+        {
+          "src": "images/presentations/sud-comoe/photo-02.webp",
+          "width": 1200,
+          "height": 900,
+          "alt": "Rencontre de Royal Impact Sud-Comoé"
+        },
+        {
+          "src": "images/presentations/sud-comoe/photo-03.webp",
+          "width": 1200,
+          "height": 900,
+          "alt": "Rencontre de Royal Impact Sud-Comoé"
+        },
+        {
+          "src": "images/presentations/sud-comoe/photo-04.webp",
+          "width": 1200,
+          "height": 900,
+          "alt": "Rencontre de Royal Impact Sud-Comoé"
+        },
+        {
+          "src": "images/presentations/sud-comoe/photo-05.webp",
+          "width": 1200,
+          "height": 900,
+          "alt": "Rencontre de Royal Impact Sud-Comoé"
+        },
+        {
+          "src": "images/presentations/sud-comoe/photo-06.webp",
+          "width": 1200,
+          "height": 799,
+          "alt": "Rencontre de Royal Impact Sud-Comoé"
+        },
+        {
+          "src": "images/presentations/sud-comoe/photo-07.webp",
+          "width": 1200,
+          "height": 799,
+          "alt": "Rencontre de Royal Impact Sud-Comoé"
+        }
+      ]
+    },
+    "yamoussoukro": {
+      "title": "Yamoussoukro",
+      "group": "Côte d’Ivoire",
+      "lead": "La zone d’impact de Yamoussoukro est née en 2024 avec 71 membres.",
+      "facts": [
+        [
+          "Année de création",
+          "2024"
+        ],
+        [
+          "Membres à la création",
+          "71"
+        ]
+      ],
+      "team": [
+        [
+          "Prince Mickaël N’Guetta",
+          "Leader"
+        ],
+        [
+          "Eunice Pagny",
+          "Leader"
+        ]
+      ],
+      "logo": {
+        "src": "images/presentations/yamoussoukro/logo.webp",
+        "width": 499,
+        "height": 499,
+        "alt": "Logo Royal Impact Yamoussoukro"
+      },
+      "photos": [
+        {
+          "src": "images/presentations/yamoussoukro/photo-01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Rencontre de Royal Impact Yamoussoukro"
+        },
+        {
+          "src": "images/presentations/yamoussoukro/photo-02.webp",
+          "width": 1080,
+          "height": 1074,
+          "alt": "Rencontre de Royal Impact Yamoussoukro"
+        },
+        {
+          "src": "images/presentations/yamoussoukro/photo-03.webp",
+          "width": 1080,
+          "height": 1069,
+          "alt": "Rencontre de Royal Impact Yamoussoukro"
+        },
+        {
+          "src": "images/presentations/yamoussoukro/photo-04.webp",
+          "width": 1200,
+          "height": 675,
+          "alt": "Rencontre de Royal Impact Yamoussoukro"
+        },
+        {
+          "src": "images/presentations/yamoussoukro/photo-05.webp",
+          "width": 1200,
+          "height": 900,
+          "alt": "Rencontre de Royal Impact Yamoussoukro"
+        },
+        {
+          "src": "images/presentations/yamoussoukro/photo-06.webp",
+          "width": 900,
+          "height": 1200,
+          "alt": "Rencontre de Royal Impact Yamoussoukro"
+        }
+      ]
+    },
+    "yopougon": {
+      "title": "Yopougon",
+      "group": "Côte d’Ivoire",
+      "lead": "Royal Impact Yopougon a été lancé pour rejoindre les jeunes de la commune et leur faire découvrir Jésus-Christ.",
+      "team": [
+        [
+          "Grâce Gemima",
+          "Leader"
+        ],
+        [
+          "Diorca Ouohi",
+          "Leader"
+        ]
+      ],
+      "whatsapp": "https://chat.whatsapp.com/Lrw6bhrj2Fh0miJxi3toML",
+      "logo": {
+        "src": "images/presentations/yopougon/logo.webp",
+        "width": 500,
+        "height": 500,
+        "alt": "Logo Royal Impact Yopougon"
+      },
+      "photos": []
+    },
+    "dakar": {
+      "title": "Dakar",
+      "group": "Sénégal",
+      "lead": "Royal Impact Dakar réunit des jeunes chrétiens au Sénégal. Pour eux, Dakar est le point de départ d’une mission qui s’étend au Sénégal et à l’Afrique de l’Ouest.",
+      "bio": [
+        "La zone s’inscrit dans l’appel de Matthieu 28:19 à faire de toutes les nations des disciples."
+      ],
+      "quote": [
+        "Allez, faites de toutes les nations des disciples.",
+        "Matthieu 28:19"
+      ],
+      "team": [
+        [
+          "A. E. Priscilla Dagnan",
+          "Leader principale"
+        ],
+        [
+          "Aïcha Débora Guisse",
+          "Co-leader"
+        ]
+      ],
+      "whatsapp": "https://chat.whatsapp.com/KAGdA55Wyd6GoRtq86R63h",
+      "photos": [
+        {
+          "src": "images/presentations/dakar/photo-01.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Rencontre de Royal Impact Dakar"
+        },
+        {
+          "src": "images/presentations/dakar/photo-02.webp",
+          "width": 1200,
+          "height": 900,
+          "alt": "Rencontre de Royal Impact Dakar"
+        },
+        {
+          "src": "images/presentations/dakar/photo-03.webp",
+          "width": 900,
+          "height": 1200,
+          "alt": "Rencontre de Royal Impact Dakar"
+        },
+        {
+          "src": "images/presentations/dakar/photo-04.webp",
+          "width": 900,
+          "height": 1200,
+          "alt": "Rencontre de Royal Impact Dakar"
+        },
+        {
+          "src": "images/presentations/dakar/photo-05.webp",
+          "width": 1200,
+          "height": 900,
+          "alt": "Rencontre de Royal Impact Dakar"
+        },
+        {
+          "src": "images/presentations/dakar/photo-06.webp",
+          "width": 1200,
+          "height": 900,
+          "alt": "Rencontre de Royal Impact Dakar"
+        }
+      ]
+    },
+    "lome-ouaga": {
+      "title": "Lomé–Ouaga",
+      "group": "Togo et Burkina Faso",
+      "lead": "Née de la grande zone d’impact Africa, la zone Lomé–Ouaga partage la foi chrétienne avec les jeunes de Lomé et de Ouagadougou.",
+      "facts": [
+        [
+          "Membres recensés",
+          "4"
+        ],
+        [
+          "Famille d’impact",
+          "1"
+        ]
+      ],
+      "team": [
+        [
+          "Eve-Sandra Koffi",
+          "Leader principale"
+        ]
+      ],
+      "whatsapp": "https://chat.whatsapp.com/KAGdA55Wyd6GoRtq86R63h",
+      "logo": {
+        "src": "images/presentations/lome-ouaga/logo.webp",
+        "width": 640,
+        "height": 640,
+        "alt": "Logo Royal Impact Lomé–Ouaga"
+      },
+      "photos": []
+    },
+    "france": {
+      "title": "France",
+      "group": "Europe",
+      "lead": "Royal Impact France rassemble des jeunes chrétiens en Europe. La France est le premier territoire où le mouvement a pris racine sur le continent.",
+      "bio": [
+        "La zone s’appuie sur Matthieu 28:19. Elle transmet l’Évangile, accompagne les jeunes dans le développement de leurs talents et les encourage à vivre leur foi dans la société."
+      ],
+      "facts": [
+        [
+          "Membres recensés",
+          "65"
+        ],
+        [
+          "Familles d’impact",
+          "3"
+        ]
+      ],
+      "team": [
+        [
+          "Grace Yohann N’Guessan",
+          "Leader"
+        ],
+        [
+          "Ami Myriam Sangaré",
+          "Leader"
+        ],
+        [
+          "Serge Aymard Kouadio",
+          "Leader"
+        ]
+      ],
+      "families": [
+        [
+          "Île-de-France",
+          27
+        ],
+        [
+          "Toulouse",
+          5
+        ],
+        [
+          "Lyon",
+          9
+        ]
+      ],
+      "whatsapp": "https://chat.whatsapp.com/JqCk6VPkzwY0JElcaUqYZy",
+      "logo": {
+        "src": "images/presentations/france/logo.webp",
+        "width": 640,
+        "height": 640,
+        "alt": "Logo Royal Impact France"
+      },
+      "photos": [
+        {
+          "src": "images/presentations/france/photo-01.webp",
+          "width": 1600,
+          "height": 1200,
+          "alt": "Rencontre de Royal Impact France"
+        },
+        {
+          "src": "images/presentations/france/photo-02.webp",
+          "width": 1200,
+          "height": 900,
+          "alt": "Rencontre de Royal Impact France"
+        },
+        {
+          "src": "images/presentations/france/photo-03.webp",
+          "width": 900,
+          "height": 1200,
+          "alt": "Rencontre de Royal Impact France"
+        },
+        {
+          "src": "images/presentations/france/photo-04.webp",
+          "width": 1200,
+          "height": 900,
+          "alt": "Rencontre de Royal Impact France"
+        },
+        {
+          "src": "images/presentations/france/photo-05.webp",
+          "width": 1200,
+          "height": 900,
+          "alt": "Rencontre de Royal Impact France"
+        },
+        {
+          "src": "images/presentations/france/photo-06.webp",
+          "width": 900,
+          "height": 1200,
+          "alt": "Rencontre de Royal Impact France"
+        },
+        {
+          "src": "images/presentations/france/photo-07.webp",
+          "width": 1200,
+          "height": 900,
+          "alt": "Rencontre de Royal Impact France"
+        }
+      ]
+    },
+    "north-america": {
+      "title": "North America",
+      "group": "Canada et États-Unis",
+      "lead": "La zone North America rassemble la communauté Royal Impact au Canada et aux États-Unis.",
+      "team": [
+        [
+          "Romaric Brou",
+          "Leader principal"
+        ],
+        [
+          "Georgio Kouakou",
+          "Sous-leader"
+        ]
+      ],
+      "whatsapp": "https://chat.whatsapp.com/EAR5V4GDHJQ5Kwz0JFdXvQ",
+      "logo": {
+        "src": "images/presentations/north-america/logo.webp",
+        "width": 640,
+        "height": 640,
+        "alt": "Logo Royal Impact North America"
+      },
+      "photos": [
+        {
+          "src": "images/presentations/north-america/photo-01.webp",
+          "width": 1200,
+          "height": 1600,
+          "alt": "Rencontre de Royal Impact North America"
+        },
+        {
+          "src": "images/presentations/north-america/photo-02.webp",
+          "width": 900,
+          "height": 1200,
+          "alt": "Rencontre de Royal Impact North America"
+        },
+        {
+          "src": "images/presentations/north-america/photo-03.webp",
+          "width": 915,
+          "height": 1200,
+          "alt": "Rencontre de Royal Impact North America"
+        },
+        {
+          "src": "images/presentations/north-america/photo-04.webp",
+          "width": 900,
+          "height": 1200,
+          "alt": "Rencontre de Royal Impact North America"
+        },
+        {
+          "src": "images/presentations/north-america/photo-05.webp",
+          "width": 900,
+          "height": 1200,
+          "alt": "Rencontre de Royal Impact North America"
+        },
+        {
+          "src": "images/presentations/north-america/photo-06.webp",
+          "width": 676,
+          "height": 1200,
+          "alt": "Rencontre de Royal Impact North America"
+        },
+        {
+          "src": "images/presentations/north-america/photo-07.webp",
+          "width": 676,
+          "height": 1200,
+          "alt": "Rencontre de Royal Impact North America"
+        }
+      ]
+    }
+  },
+  "leader": {
+    "name": "Richness Bamba",
+    "role": "Prophète et leader principal de Royal Impact",
+    "lead": "D’origine ivoirienne, Richness Bamba est pasteur assistant à l’église Maison de Gloire et leader principal de Royal Impact. Il accompagne les croyants dans leur connaissance de Jésus-Christ.",
+    "sections": [
+      [
+        "Parcours ministériel",
+        "Richness Bamba transmet sa foi par la prédication, l’enseignement de la Parole et la manifestation de l’Esprit. Il conduit la vision de Royal Impact, qui invite les croyants à grandir dans la pleine connaissance de Jésus-Christ."
+      ],
+      [
+        "Études et parcours professionnel",
+        "Il est titulaire d’une certification en marketing stratégique, d’un Bachelor en Business Administration avec une spécialisation en finance et d’un MBA de l’Université Laval, au Québec."
+      ],
+      [
+        "Engagement social",
+        "Il s’engage auprès des personnes vulnérables par le biais de l’Arche de Noé, œuvre caritative rattachée à Royal Impact."
+      ],
+      [
+        "Sa manière de servir",
+        "Enseignant, prophète et bâtisseur, il se distingue par sa rigueur, son sens de l’organisation et son attention aux personnes qu’il accompagne."
+      ]
+    ],
+    "photos": [
+      {
+        "src": "images/presentations/richness-bamba/photo-01.webp",
+        "width": 1043,
+        "height": 1600,
+        "alt": "Portrait de Richness Bamba"
+      },
+      {
+        "src": "images/presentations/richness-bamba/photo-02.webp",
+        "width": 800,
+        "height": 1200,
+        "alt": "Portrait de Richness Bamba"
+      },
+      {
+        "src": "images/presentations/richness-bamba/photo-03.webp",
+        "width": 1200,
+        "height": 799,
+        "alt": "Richness Bamba lors d’une rencontre"
+      },
+      {
+        "src": "images/presentations/richness-bamba/photo-04.webp",
+        "width": 898,
+        "height": 1200,
+        "alt": "Richness Bamba lors d’une rencontre"
+      },
+      {
+        "src": "images/presentations/richness-bamba/photo-05.webp",
+        "width": 900,
+        "height": 1200,
+        "alt": "Richness Bamba lors d’une rencontre"
+      }
+    ]
+  }
+}

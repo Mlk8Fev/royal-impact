@@ -1,0 +1,10 @@
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteRule ^(?:\.git|\.claude|config|data|database|includes|scripts)(?:/|$) - [F,L,NC]
+    RewriteRule ^(?:ACTUALITES\.md|router\.php|error_log|\.env(?:\..*)?)$ - [F,L,NC]
+
+    RewriteRule ^(index|ADN|biblio|fairedon|semerRI)\.html$ $1.php [R=301,L]
+</IfModule>

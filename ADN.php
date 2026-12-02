@@ -1,3 +1,16 @@
+<?php
+declare(strict_types=1);
+
+require __DIR__ . '/includes/news.php';
+require __DIR__ . '/includes/news-layout.php';
+
+try {
+    $collection = ri_find_post(ri_mysql(), RI_COLLECTION_SLUG);
+} catch (RuntimeException $error) {
+    error_log('Royal Impact : La Grande Collecte indisponible [' . $error->getCode() . ']');
+    $collection = null;
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -9,7 +22,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="css/bootstrap-icons.css" rel="stylesheet">
 
   <style>
@@ -32,7 +45,7 @@
     }
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
     html { scroll-behavior: smooth; }
-    body { background: var(--navy); color: var(--text); font-family: var(--body); overflow-x: hidden; line-height: 1.65; }
+    body { background: var(--navy); color: var(--text); font-family: var(--body); overflow-x: clip; line-height: 1.65; }
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
     ul { list-style: none; }
@@ -65,30 +78,6 @@
     .pre-ring { width:48px; height:48px; border:2px solid rgba(227,184,113,.2); border-top-color:var(--gold); border-radius:50%; animation:spin .85s linear infinite; }
     @keyframes spin { to { transform:rotate(360deg); } }
 
-    /* NAV */
-    #nav { position:fixed; top:0; left:0; right:0; z-index:200; padding:22px 0; transition:background .3s,padding .3s; }
-    #nav.stuck { background:rgba(9,9,26,.88); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); padding:14px 0; border-bottom:1px solid var(--glass-b); }
-    .nav-row { display:flex; align-items:center; justify-content:space-between; gap:24px; }
-    .nav-logo { display:flex; align-items:center; gap:12px; }
-    .nav-logo img { width:38px; height:38px; object-fit:contain; }
-    .nav-logo b { font-family:var(--disp); font-size:17px; font-weight:700; }
-    .nav-links { display:flex; align-items:center; gap:28px; }
-    .nav-links a { font-size:12px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:rgba(238,236,248,.65); position:relative; transition:color .2s; }
-    .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:var(--gold); transform:scaleX(0); transition:transform .2s; }
-    .nav-links a:hover { color:var(--gold); }
-    .nav-links a:hover::after { transform:scaleX(1); }
-    .nav-links a.active { color:var(--gold); }
-    .nav-links a.active::after { transform:scaleX(1); }
-    .btn-join { display:inline-flex; align-items:center; gap:7px; background:var(--gold); color:var(--navy); font-family:var(--disp); font-weight:700; font-size:13px; padding:10px 22px; border-radius:100px; transition:all .2s; white-space:nowrap; }
-    .btn-join:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 8px 28px rgba(227,184,113,.3); }
-    .ham { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
-    .ham span { display:block; width:24px; height:2px; background:var(--text); border-radius:2px; transition:all .3s; }
-    #mob { display:none; position:fixed; inset:0; z-index:190; background:var(--navy-2); flex-direction:column; align-items:center; justify-content:center; gap:32px; }
-    #mob.open { display:flex; }
-    #mob a { font-family:var(--disp); font-size:24px; font-weight:700; transition:color .2s; }
-    #mob a:hover { color:var(--gold); }
-    .mob-x { position:absolute; top:24px; right:28px; font-size:32px; cursor:pointer; color:var(--muted); }
-
     /* HERO */
     #hero {
       min-height: 70vh;
@@ -103,7 +92,17 @@
     .star { position:absolute; width:2px; height:2px; border-radius:50%; background:rgba(238,236,248,.3); animation:twinkle var(--d,3s) var(--dl,0s) ease-in-out infinite alternate; }
     @keyframes twinkle { from{opacity:.1;transform:scale(1)} to{opacity:.8;transform:scale(1.5)} }
 
-    .hero-inner { position:relative; z-index:2; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas: "intro media" "actions media";
+      column-gap: clamp(28px, 5vw, 64px);
+      align-items: center;
+    }
+    .hero-text { grid-area: intro; align-self: end; }
+    .hero-vis, .hero-featured { grid-area: media; }
     .hero-badge { display:inline-flex; align-items:center; gap:9px; background:var(--gold-dim); border:1px solid var(--gold-b); border-radius:100px; padding:8px 18px; font-size:12px; font-weight:600; color:var(--gold); letter-spacing:.08em; margin-bottom:24px; }
     .hero-badge::before { content:''; width:6px; height:6px; background:var(--gold); border-radius:50%; animation:pdot 2s ease-in-out infinite; }
     @keyframes pdot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.6)} }
@@ -111,6 +110,19 @@
     .hero-h1 .hi { color:var(--gold); text-shadow:0 0 40px rgba(227,184,113,.35); }
     .hero-sub { font-size:17px; color:var(--muted); line-height:1.75; margin-bottom:36px; }
     .hero-vis { position:relative; }
+    .hero-featured { min-width: 0; }
+    .hero-featured .news-card { border-color: var(--gold-b); }
+    .hero-featured-label {
+      margin-bottom: 0.65rem;
+      color: var(--gold);
+      font-size: 0.87rem;
+      font-weight: 700;
+    }
+    @media (min-width: 621px) {
+      .hero-featured .news-feed .news-card {
+        grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+      }
+    }
     .hero-frame { position:relative; border-radius:var(--r-l); overflow:hidden; }
     .hero-frame::after { content:''; position:absolute; inset:0; border:1px solid var(--gold-b); border-radius:var(--r-l); pointer-events:none; z-index:2; }
     .hero-frame::before { content:''; position:absolute; inset:0; background:linear-gradient(160deg,transparent 50%,rgba(9,9,26,.6) 100%); z-index:1; pointer-events:none; }
@@ -119,7 +131,7 @@
     .btn-g:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 14px 36px rgba(227,184,113,.35); }
     .btn-o { display:inline-flex; align-items:center; gap:8px; background:transparent; color:var(--text); font-family:var(--disp); font-weight:600; font-size:15px; padding:13px 28px; border-radius:100px; border:1px solid var(--glass-b); transition:all .3s; }
     .btn-o:hover { border-color:var(--gold-b); color:var(--gold); }
-    .hero-actions { display:flex; gap:14px; flex-wrap:wrap; }
+    .hero-actions { grid-area:actions; align-self:start; display:flex; gap:14px; flex-wrap:wrap; }
 
     /* GLASS CARD */
     .card {
@@ -175,63 +187,40 @@
 
     /* Responsive */
     @media(max-width:900px) {
-      .hero-inner { grid-template-columns:1fr; gap:40px; }
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "intro" "actions" "media";
+        gap: 24px;
+      }
+      .hero-inner:has(.hero-featured) {
+        grid-template-areas: "intro" "media" "actions";
+      }
+      .hero-sub { margin-bottom: 0; }
       .hero-frame img { height:320px; }
       .grid-2 { grid-template-columns:1fr; }
       .grid-3 { grid-template-columns:1fr; }
       .activity-grid { grid-template-columns:1fr; }
       .cta-box { padding:40px 24px; }
     }
-    @media(max-width:768px) {
-      .nav-links,.btn-join { display:none; }
-      .ham { display:flex; }
+    @media (max-width: 620px) {
+      .hero-featured .news-feed .news-card-picture img { height: 10rem; }
     }
     @media(max-width:560px) {
       .hero-actions { flex-direction:column; }
       .btn-g,.btn-o { width:100%; justify-content:center; }
     }
   </style>
+  <link rel="stylesheet" href="css/royal-impact.css?v=2">
+  <link rel="stylesheet" href="css/actualites.css">
+  <link rel="stylesheet" href="css/navigation.css?v=2">
+  <script src="js/navigation.js" defer></script>
 </head>
 <body>
 
 <!-- Preloader -->
 <div id="pre"><div class="pre-ring"></div></div>
 
-<!-- Mobile menu -->
-<div id="mob">
-  <span class="mob-x" id="mob-x">&times;</span>
-  <a href="index.html" onclick="closeMob()">Accueil</a>
-  <a href="index.html#about" onclick="closeMob()">À Propos</a>
-  <a href="index.html#projects" onclick="closeMob()">Projets</a>
-  <a href="index.html#zones" onclick="closeMob()">Zones d'Impact</a>
-  <a href="ADN.html" onclick="closeMob()">Arche de Noé</a>
-  <a href="https://chat.whatsapp.com/EZkCDRBq8yf1sJXK7z80JJ" class="btn-g" style="margin-top:12px;" onclick="closeMob()">Rejoindre</a>
-</div>
-
-<!-- Nav -->
-<nav id="nav">
-  <div class="container">
-    <div class="nav-row">
-      <a href="index.html" class="nav-logo">
-        <img src="images/1blanc.png" alt="Royal Impact">
-        <b>Royal Impact</b>
-      </a>
-      <ul class="nav-links">
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="index.html#about">À Propos</a></li>
-        <li><a href="index.html#projects">Projets</a></li>
-        <li><a href="index.html#zones">Zones d'Impact</a></li>
-        <li><a href="ADN.html" class="active">Arche de Noé</a></li>
-      </ul>
-      <div style="display:flex;align-items:center;gap:14px;">
-        <a href="https://chat.whatsapp.com/EZkCDRBq8yf1sJXK7z80JJ" class="btn-join">
-          <i class="bi bi-whatsapp"></i> Nous Rejoindre
-        </a>
-        <div class="ham" id="ham"><span></span><span></span><span></span></div>
-      </div>
-    </div>
-  </div>
-</nav>
+<?php require __DIR__ . '/includes/site-navigation.php'; ?>
 
 <!-- HERO -->
 <section id="hero">
@@ -242,15 +231,24 @@
         <div class="hero-badge">Parce qu'aimer c'est agir</div>
         <h1 class="hero-h1">ONG<br><span class="hi">Arche de Noé</span></h1>
         <p class="hero-sub">Manifester concrètement l'amour de Dieu et prouver à ceux qui sont dans le besoin que la main de Dieu n'est pas trop courte pour agir dans leur vie.</p>
-        <div class="hero-actions">
-          <a href="fairedon.html" class="btn-g"><i class="bi bi-heart-fill"></i> Faire un Don</a>
-          <a href="#contexte" class="btn-o">En savoir plus <i class="bi bi-arrow-down"></i></a>
+      </div>
+      <?php if ($collection): ?>
+      <div class="hero-featured">
+        <p class="hero-featured-label">Appel urgent aux dons</p>
+        <div class="news-feed">
+          <?php ri_post_card($collection, true, true); ?>
         </div>
       </div>
+      <?php else: ?>
       <div class="hero-vis reveal">
         <div class="hero-frame">
           <img src="images/CRC1.jpg" alt="Arche de Noé — Action caritative">
         </div>
+      </div>
+      <?php endif ?>
+      <div class="hero-actions">
+        <a href="fairedon.php" class="btn-g"><i class="bi bi-heart-fill"></i> Faire un Don</a>
+        <a href="#contexte" class="btn-o">En savoir plus <i class="bi bi-arrow-down"></i></a>
       </div>
     </div>
   </div>
@@ -353,8 +351,8 @@
       <h2>Rejoins le mouvement <span class="gold">d'amour concret</span></h2>
       <p>Chaque sème que tu fais permet de changer une vie. Ensemble, montrons que la main de Dieu n'est pas trop courte.</p>
       <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
-        <a href="fairedon.html" class="btn-g"><i class="bi bi-heart-fill"></i> Faire un Don</a>
-        <a href="semerRI.html" class="btn-o"><i class="bi bi-coin"></i> Semer dans Royal Impact</a>
+        <a href="fairedon.php" class="btn-g"><i class="bi bi-heart-fill"></i> Faire un Don</a>
+        <a href="semerRI.php" class="btn-o"><i class="bi bi-coin"></i> Semer dans Royal Impact</a>
       </div>
     </div>
 
@@ -370,11 +368,12 @@
         <b>Royal Impact</b>
       </div>
       <nav class="footer-nav">
-        <a href="index.html">Accueil</a>
-        <a href="index.html#projects">Projets</a>
-        <a href="ADN.html">Arche de Noé</a>
-        <a href="fairedon.html">Faire un Don</a>
-        <a href="biblio.html">Bibliothèque</a>
+        <a href="index.php">Accueil</a>
+        <a href="index.php#projects">Projets</a>
+        <a href="ADN.php">Arche de Noé</a>
+        <a href="fairedon.php">Faire un Don</a>
+        <a href="biblio.php">Bibliothèque</a>
+        <?php require __DIR__ . '/includes/admin-footer-link.php'; ?>
       </nav>
       <p class="footer-copy">© 2024 Royal Impact — Tous droits réservés.</p>
     </div>
@@ -392,14 +391,6 @@
     s.style.setProperty('--dl', (Math.random()*4).toFixed(1)+'s');
     sc.appendChild(s);
   }
-
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => nav.classList.toggle('stuck', window.scrollY > 60), {passive:true});
-
-  const mob = document.getElementById('mob');
-  document.getElementById('ham').addEventListener('click', () => mob.classList.add('open'));
-  document.getElementById('mob-x').addEventListener('click', () => mob.classList.remove('open'));
-  function closeMob() { mob.classList.remove('open'); }
 
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });

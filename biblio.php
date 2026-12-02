@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="css/bootstrap-icons.css" rel="stylesheet">
 
   <style>
@@ -32,7 +32,7 @@
     }
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
     html { scroll-behavior: smooth; }
-    body { background: var(--navy); color: var(--text); font-family: var(--body); overflow-x: hidden; line-height: 1.65; }
+    body { background: var(--navy); color: var(--text); font-family: var(--body); overflow-x: clip; line-height: 1.65; }
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
     ul { list-style: none; }
@@ -61,30 +61,6 @@
     #pre.gone { opacity:0; visibility:hidden; }
     .pre-ring { width:48px; height:48px; border:2px solid rgba(227,184,113,.2); border-top-color:var(--gold); border-radius:50%; animation:spin .85s linear infinite; }
     @keyframes spin { to { transform:rotate(360deg); } }
-
-    /* NAV */
-    #nav { position:fixed; top:0; left:0; right:0; z-index:200; padding:22px 0; transition:background .3s,padding .3s; }
-    #nav.stuck { background:rgba(9,9,26,.88); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); padding:14px 0; border-bottom:1px solid var(--glass-b); }
-    .nav-row { display:flex; align-items:center; justify-content:space-between; gap:24px; }
-    .nav-logo { display:flex; align-items:center; gap:12px; }
-    .nav-logo img { width:38px; height:38px; object-fit:contain; }
-    .nav-logo b { font-family:var(--disp); font-size:17px; font-weight:700; }
-    .nav-links { display:flex; align-items:center; gap:28px; }
-    .nav-links a { font-size:12px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:rgba(238,236,248,.65); position:relative; transition:color .2s; }
-    .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:var(--gold); transform:scaleX(0); transition:transform .2s; }
-    .nav-links a:hover { color:var(--gold); }
-    .nav-links a:hover::after { transform:scaleX(1); }
-    .nav-links a.active { color:var(--gold); }
-    .nav-links a.active::after { transform:scaleX(1); }
-    .btn-join { display:inline-flex; align-items:center; gap:7px; background:var(--gold); color:var(--navy); font-family:var(--disp); font-weight:700; font-size:13px; padding:10px 22px; border-radius:100px; transition:all .2s; white-space:nowrap; }
-    .btn-join:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 8px 28px rgba(227,184,113,.3); }
-    .ham { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
-    .ham span { display:block; width:24px; height:2px; background:var(--text); border-radius:2px; transition:all .3s; }
-    #mob { display:none; position:fixed; inset:0; z-index:190; background:var(--navy-2); flex-direction:column; align-items:center; justify-content:center; gap:32px; }
-    #mob.open { display:flex; }
-    #mob a { font-family:var(--disp); font-size:24px; font-weight:700; transition:color .2s; }
-    #mob a:hover { color:var(--gold); }
-    .mob-x { position:absolute; top:24px; right:28px; font-size:32px; cursor:pointer; color:var(--muted); }
 
     /* HERO */
     #hero {
@@ -294,57 +270,22 @@
       .books-grid { grid-template-columns: repeat(2, 1fr); }
       .cta-box { padding: 40px 24px; }
     }
-    @media(max-width:768px) {
-      .nav-links,.btn-join { display:none; }
-      .ham { display:flex; }
-    }
     @media(max-width:540px) {
       .books-grid { grid-template-columns: 1fr; }
       .footer-row { flex-direction:column; text-align:center; }
       .footer-nav { justify-content:center; }
     }
   </style>
+  <link rel="stylesheet" href="css/royal-impact.css?v=2">
+  <link rel="stylesheet" href="css/navigation.css?v=2">
+  <script src="js/navigation.js" defer></script>
 </head>
-<body>
+<body class="library-page">
 
 <!-- Preloader -->
 <div id="pre"><div class="pre-ring"></div></div>
 
-<!-- Mobile menu -->
-<div id="mob">
-  <span class="mob-x" id="mob-x">&times;</span>
-  <a href="index.html"        onclick="closeMob()">Accueil</a>
-  <a href="index.html#about"  onclick="closeMob()">À Propos</a>
-  <a href="index.html#projects" onclick="closeMob()">Projets</a>
-  <a href="ADN.html"          onclick="closeMob()">Arche de Noé</a>
-  <a href="biblio.html"       onclick="closeMob()">Bibliothèque</a>
-  <a href="https://chat.whatsapp.com/EZkCDRBq8yf1sJXK7z80JJ" class="btn-g" style="margin-top:12px;" onclick="closeMob()">Rejoindre</a>
-</div>
-
-<!-- Nav -->
-<nav id="nav">
-  <div class="container">
-    <div class="nav-row">
-      <a href="index.html" class="nav-logo">
-        <img src="images/1blanc.png" alt="Royal Impact">
-        <b>Royal Impact</b>
-      </a>
-      <ul class="nav-links">
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="index.html#about">À Propos</a></li>
-        <li><a href="index.html#projects">Projets</a></li>
-        <li><a href="ADN.html">Arche de Noé</a></li>
-        <li><a href="biblio.html" class="active">Bibliothèque</a></li>
-      </ul>
-      <div style="display:flex;align-items:center;gap:14px;">
-        <a href="https://chat.whatsapp.com/EZkCDRBq8yf1sJXK7z80JJ" class="btn-join">
-          <i class="bi bi-whatsapp"></i> Nous Rejoindre
-        </a>
-        <div class="ham" id="ham"><span></span><span></span><span></span></div>
-      </div>
-    </div>
-  </div>
-</nav>
+<?php require __DIR__ . '/includes/site-navigation.php'; ?>
 
 <!-- HERO -->
 <section id="hero">
@@ -425,7 +366,7 @@
         <a href="https://chat.whatsapp.com/EZkCDRBq8yf1sJXK7z80JJ" class="btn-g">
           <i class="bi bi-whatsapp"></i> Rejoindre WhatsApp
         </a>
-        <a href="index.html" style="display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--text);font-family:var(--disp);font-weight:600;font-size:15px;padding:13px 28px;border-radius:100px;border:1px solid var(--glass-b);transition:all .3s;" onmouseover="this.style.borderColor='rgba(227,184,113,.25)';this.style.color='#E3B871'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.color='var(--text)'">
+        <a href="index.php" style="display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--text);font-family:var(--disp);font-weight:600;font-size:15px;padding:13px 28px;border-radius:100px;border:1px solid var(--glass-b);transition:all .3s;" onmouseover="this.style.borderColor='rgba(227,184,113,.25)';this.style.color='#E3B871'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.color='var(--text)'">
           <i class="bi bi-arrow-left"></i> Retour à l'accueil
         </a>
       </div>
@@ -443,11 +384,12 @@
         <b>Royal Impact</b>
       </div>
       <nav class="footer-nav">
-        <a href="index.html">Accueil</a>
-        <a href="ADN.html">Arche de Noé</a>
-        <a href="fairedon.html">Faire un Don</a>
-        <a href="biblio.html">Bibliothèque</a>
-        <a href="semerRI.html">Semer dans RI</a>
+        <a href="index.php">Accueil</a>
+        <a href="ADN.php">Arche de Noé</a>
+        <a href="fairedon.php">Faire un Don</a>
+        <a href="biblio.php">Bibliothèque</a>
+        <a href="semerRI.php">Semer dans RI</a>
+        <?php require __DIR__ . '/includes/admin-footer-link.php'; ?>
       </nav>
       <p class="footer-copy">© 2024 Royal Impact — Tous droits réservés.</p>
     </div>
@@ -465,14 +407,6 @@
     s.style.setProperty('--dl', (Math.random()*4).toFixed(1)+'s');
     sc.appendChild(s);
   }
-
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => nav.classList.toggle('stuck', window.scrollY > 60), {passive:true});
-
-  const mob = document.getElementById('mob');
-  document.getElementById('ham').addEventListener('click', () => mob.classList.add('open'));
-  document.getElementById('mob-x').addEventListener('click', () => mob.classList.remove('open'));
-  function closeMob() { mob.classList.remove('open'); }
 
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
