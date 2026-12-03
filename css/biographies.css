@@ -365,3 +365,65 @@
 @media (prefers-reduced-motion: no-preference) {
   .leader-carousel-track { scroll-behavior: smooth; }
 }
+
+.bio-gallery a[aria-haspopup="dialog"] { cursor: zoom-in; }
+
+.zone-lightbox {
+  width: min(70rem, calc(100% - 2rem));
+  max-height: 94dvh;
+  padding: 0;
+  border: 1px solid var(--glass-b);
+  border-radius: var(--r-l);
+  background: var(--navy-2);
+  color: var(--text);
+}
+
+.zone-lightbox[open] { animation: zone-photo-in 220ms ease-out both; }
+.zone-lightbox[open].is-closing { animation: zone-photo-out 210ms ease-in both; }
+.zone-lightbox::backdrop { background: rgb(8 13 29 / 86%); }
+.zone-lightbox-content { position: relative; padding: 0.6rem; }
+
+.zone-lightbox img {
+  display: block;
+  width: 100%;
+  height: min(72dvh, 48rem);
+  object-fit: contain;
+  border-radius: var(--r-m);
+  background: var(--navy);
+}
+
+.zone-lightbox button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--glass-b);
+  border-radius: var(--r-m);
+  background: var(--navy-3);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.zone-lightbox .zone-lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.4rem;
+}
+
+.zone-lightbox-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding-top: 0.6rem;
+}
+
+@keyframes zone-photo-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes zone-photo-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(24px) scale(0.96); }
+}

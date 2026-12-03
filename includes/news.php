@@ -7,6 +7,7 @@ const RI_COLLECTION_SLUG = 'la-grande-collecte';
 
 require_once __DIR__ . '/database.php';
 require_once __DIR__ . '/zones.php';
+require_once __DIR__ . '/pagination.php';
 
 const RI_PHOTO_LIMIT = 2 * 1024 * 1024;
 
@@ -100,7 +101,7 @@ function ri_has_admin(PDO $db): bool
     return (bool) $db->query("SELECT 1 FROM leaders WHERE role = 'admin' LIMIT 1")->fetchColumn();
 }
 
-function ri_create_account(PDO $db, string $username, string $zone, string $password, string $role = 'leader'): void
+function ri_account_identity(string $username, string $zone): array
 {
     $username = strtolower(trim($username));
     $zone = trim($zone);
@@ -110,13 +111,24 @@ function ri_create_account(PDO $db, string $username, string $zone, string $pass
     if ($zone === '' || mb_strlen($zone) > 80) {
         throw new DomainException('Indique un nom de zone de 80 caractères maximum.');
     }
+    return [$username, $zone];
+}
+
+function ri_account_password_hash(string $password): string
+{
     if (strlen($password) < 12 || strlen($password) > 72 || str_contains($password, "\0")) {
         throw new DomainException('Choisis un mot de passe de 12 à 72 octets.');
     }
 
+    return password_hash($password, PASSWORD_DEFAULT);
+}
+
+function ri_create_account(PDO $db, string $username, string $zone, string $password, string $role = 'leader'): void
+{
+    [$username, $zone] = ri_account_identity($username, $zone);
+    $hash = ri_account_password_hash($password);
     $sql = 'INSERT INTO leaders (username, zone, password_hash, role, zone_slug) VALUES (?, ?, ?, ?, ?)';
 
-    $hash = password_hash($password, PASSWORD_DEFAULT);
     $db->beginTransaction();
     try {
         $zoneSlug = ri_register_zone($db, $zone);

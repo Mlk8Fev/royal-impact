@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-function ri_head(string $title, string $description, string $section = 'news', ?array $post = null): void
+function ri_head(string $title, string $description, string $section = 'news', ?array $post = null, string $canonicalPath = 'actualites.php'): void
 {
     header('X-Content-Type-Options: nosniff');
     $e = 'ri_escape';
-    $canonical = $section === 'news' ? ri_url($post ? ri_article_path($post['slug']) : 'actualites.php') : '';
+    $canonical = $section === 'news' ? ri_url($post ? ri_article_path($post['slug']) : $canonicalPath) : '';
     ?>
 <!doctype html>
 <html lang="fr">
@@ -33,9 +33,9 @@ function ri_head(string $title, string $description, string $section = 'news', ?
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/royal-impact.css?v=2">
-  <link rel="stylesheet" href="css/actualites.css">
+  <link rel="stylesheet" href="css/actualites.css?v=2">
   <?php if ($section === 'zones' || $section === 'vision'): ?>
-  <link rel="stylesheet" href="css/biographies.css?v=2">
+  <link rel="stylesheet" href="css/biographies.css?v=3">
   <?php endif ?>
   <link rel="stylesheet" href="css/navigation.css?v=2">
   <script src="js/navigation.js" defer></script>

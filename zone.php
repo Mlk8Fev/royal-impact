@@ -24,7 +24,7 @@ $pageSize = 9;
 $count = $db->prepare('SELECT COUNT(*) FROM posts WHERE zone_slug = ?');
 $count->execute([$zone['slug']]);
 $lastPage = max(1, (int) ceil((int) $count->fetchColumn() / $pageSize));
-$page = max(1, min($lastPage, filter_input(INPUT_GET, 'page', FILTER_VALIDATE_INT) ?: 1));
+$page = ri_page_number($lastPage);
 $query = $db->prepare('SELECT id, slug, category, title, summary, zone, event_date, published_at FROM posts WHERE zone_slug = ? ORDER BY published_at DESC, id DESC LIMIT ? OFFSET ?');
 $query->bindValue(1, $zone['slug']);
 $query->bindValue(2, $pageSize, PDO::PARAM_INT);
@@ -134,13 +134,7 @@ ri_head('Zone d’impact ' . $title, $lead ?: 'Présentation et actualités de R
     <?php else: ?>
     <p class="news-summary">Cette zone n’a pas encore publié d’actualité.</p>
     <?php endif ?>
-    <?php if ($lastPage > 1): ?>
-    <nav class="news-pages" aria-label="Pagination des actualités">
-      <?php if ($page > 1): ?><a href="<?= $e($path . '&page=' . ($page - 1)) ?>#actualites">Précédente</a><?php endif ?>
-      <span>Page <?= $page ?> sur <?= $lastPage ?></span>
-      <?php if ($page < $lastPage): ?><a href="<?= $e($path . '&page=' . ($page + 1)) ?>#actualites">Suivante</a><?php endif ?>
-    </nav>
-    <?php endif ?>
+    <?php ri_pagination($page, $lastPage, static fn (int $number): string => $path . '&page=' . $number . '#actualites', 'Pagination de la zone'); ?>
   </section>
 
   <?php if ($publicationPhotos): ?>
@@ -156,4 +150,16 @@ ri_head('Zone d’impact ' . $title, $lead ?: 'Présentation et actualités de R
   </section>
   <?php endif ?>
 </div>
+<dialog class="zone-lightbox" aria-label="Photos de la zone" data-zone-lightbox>
+  <div class="zone-lightbox-content">
+    <button type="button" class="zone-lightbox-close" aria-label="Fermer la photo" autofocus>×</button>
+    <img alt="">
+    <div class="zone-lightbox-nav">
+      <button type="button" aria-label="Photo précédente" data-lightbox-prev>←</button>
+      <span role="status" data-lightbox-count></span>
+      <button type="button" aria-label="Photo suivante" data-lightbox-next>→</button>
+    </div>
+  </div>
+</dialog>
+<script src="js/zone-lightbox.js" defer></script>
 <?php ri_foot();

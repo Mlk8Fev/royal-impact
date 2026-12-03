@@ -48,6 +48,6 @@ Pour exécuter l’import depuis un autre poste ou vers une instance MySQL diff�
 
 Le menu public donne accès à **Zones d’impact** et **Notre leader**. Les biographies, logos et photos du dossier Présentation RI sont intégrés à dix fiches ainsi qu’à la page de Richness Bamba. Le texte éditorial est dans data/biographies.json et les images optimisées dans images/presentations/.
 
-Le [panneau d’administration](http://127.0.0.1:3457/espace-zones.php) s’ouvre par lien direct ou via le bouton Administration en pied de page. En local, sa mention « Base MySQL connectée » confirme que PHP lit la base. Une publication apparaît dans le fil général avec son label de zone et dans les actualités de sa propre fiche. Le fil est paginé par six aperçus.
+Le [panneau d’administration](http://127.0.0.1:3457/espace-zones.php) s’ouvre par lien direct ou via le bouton Administration en pied de page. En local, sa mention « Base MySQL connectée » confirme que PHP lit la base. Une publication apparaît dans le fil général avec son label de zone et dans les actualités de sa propre fiche. Le fil affiche trois publications par page, de la plus récente à la plus ancienne. Le superadministrateur dispose d’une liste des responsables où il peut créer, consulter, modifier et supprimer un compte. La suppression d’un compte conserve ses publications.
 
 Pour ajouter les quatre nouvelles zones dans une base existante, réimporter database/schema.sql. Le schéma et les données initiales peuvent être réimportés sans écraser les fiches existantes.

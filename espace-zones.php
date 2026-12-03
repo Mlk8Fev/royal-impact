@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/includes/news.php';
 require __DIR__ . '/includes/admin-layout.php';
+require __DIR__ . '/includes/admin-accounts.php';
 
 ri_session();
 $db = ri_db();
@@ -23,7 +24,10 @@ $actionViews = [
     'publish' => 'nouvelle',
     'update-zone' => 'zone',
     'create-leader' => 'responsables',
+    'edit-leader' => 'responsables',
+    'delete-leader' => 'responsables',
 ];
+$accountId = (int) (filter_input(INPUT_GET, 'compte', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 0);
 $error = '';
 $action = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -60,6 +64,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif ($leader && $leader['role'] === 'admin' && $action === 'create-leader') {
             ri_create_account($db, ri_field('username'), ri_field('zone'), is_string($_POST['password'] ?? null) ? $_POST['password'] : '');
             $_SESSION['notice'] = 'Compte de zone créé.';
+        } elseif ($leader && $leader['role'] === 'admin' && $action === 'edit-leader') {
+            ri_edit_responsable($db, $accountId, ri_field('username'), ri_field('zone'), is_string($_POST['password'] ?? null) ? $_POST['password'] : '');
+            $_SESSION['notice'] = 'Compte de zone mis à jour.';
+        } elseif ($leader && $leader['role'] === 'admin' && $action === 'delete-leader') {
+            ri_delete_responsable($db, $accountId);
+            $_SESSION['notice'] = 'Compte supprimé. Ses publications restent en ligne.';
         } else {
             http_response_code(403);
             throw new DomainException('Connecte-toi avec un compte autorisé.');
@@ -89,14 +99,20 @@ $isAdmin = $leader && $leader['role'] === 'admin';
 $views = ri_admin_views($myZoneUrl !== null, $isAdmin);
 $requestedView = $actionViews[$action] ?? ($_GET['vue'] ?? '');
 $view = $leader && is_string($requestedView) && isset($views[$requestedView]) ? $requestedView : 'accueil';
-$zoneNames = $isAdmin && $view === 'responsables'
-    ? $db->query('SELECT name FROM zones WHERE listed = 1 ORDER BY name')->fetchAll(PDO::FETCH_COLUMN)
-    : [];
 $recent = [];
+$publicationPage = $publicationLastPage = 1;
 if ($leader && in_array($view, ['accueil', 'publications'], true)) {
-    $recentQuery = $db->prepare('SELECT title, slug, published_at FROM posts WHERE leader_id = ? ORDER BY id DESC LIMIT ?');
+    $limit = $view === 'accueil' ? 4 : 12;
+    if ($view === 'publications') {
+        $count = $db->prepare('SELECT COUNT(*) FROM posts WHERE leader_id = ?');
+        $count->execute([$leader['id']]);
+        $publicationLastPage = max(1, (int) ceil((int) $count->fetchColumn() / $limit));
+        $publicationPage = ri_page_number($publicationLastPage);
+    }
+    $recentQuery = $db->prepare('SELECT title, slug, published_at FROM posts WHERE leader_id = ? ORDER BY published_at DESC, id DESC LIMIT ? OFFSET ?');
     $recentQuery->bindValue(1, (int) $leader['id'], PDO::PARAM_INT);
-    $recentQuery->bindValue(2, $view === 'accueil' ? 4 : 8, PDO::PARAM_INT);
+    $recentQuery->bindValue(2, $limit, PDO::PARAM_INT);
+    $recentQuery->bindValue(3, ($publicationPage - 1) * $limit, PDO::PARAM_INT);
     $recentQuery->execute();
     $recent = $recentQuery->fetchAll();
 }
@@ -232,11 +248,12 @@ ri_admin_head($title);
     </div>
     <?php elseif ($view === 'publications'): ?>
     <header class="admin-view-heading admin-heading-with-action">
-      <div><h1>Mes publications</h1><p>Retrouve tes huit publications les plus récentes et leurs liens publics.</p></div>
+      <div><h1>Mes publications</h1><p>Retrouve tes publications et leurs liens publics.</p></div>
       <a class="news-button" href="<?= ri_admin_path('nouvelle') ?>"><i class="bi bi-pencil-square" aria-hidden="true"></i> Nouvelle publication</a>
     </header>
     <div class="admin-card">
       <?php ri_admin_posts($recent); ?>
+      <?php ri_pagination($publicationPage, $publicationLastPage, static fn (int $number): string => ri_admin_path('publications') . '&page=' . $number, 'Pagination de mes publications'); ?>
     </div>
     <?php elseif ($view === 'nouvelle'): ?>
     <header class="admin-view-heading">
@@ -294,21 +311,7 @@ ri_admin_head($title);
       <button class="news-button">Enregistrer la présentation</button>
     </form>
     <?php elseif ($view === 'responsables'): ?>
-    <header class="admin-view-heading">
-      <h1>Responsables</h1>
-      <p>Crée un compte pour permettre à un responsable de publier au nom de sa zone.</p>
-    </header>
-    <form class="news-form" method="post" action="espace-zones.php?vue=responsables">
-      <input type="hidden" name="csrf" value="<?= $csrf ?>">
-      <input type="hidden" name="action" value="create-leader">
-      <label>Identifiant <input name="username" autocomplete="off" autocapitalize="none" required maxlength="40"></label>
-      <label>Zone <input name="zone" list="zones-existantes" required maxlength="80"></label>
-      <datalist id="zones-existantes">
-        <?php foreach ($zoneNames as $name): ?><option value="<?= $e($name) ?>"></option><?php endforeach ?>
-      </datalist>
-      <label>Mot de passe <input name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="72"></label>
-      <button class="news-button">Créer le compte de zone</button>
-    </form>
+      <?php require __DIR__ . '/includes/admin-accounts-view.php'; ?>
     <?php endif ?>
   </main>
 </div>

@@ -492,3 +492,45 @@ button.admin-nav-link { width: 100%; cursor: pointer; }
   .admin-login-brand { min-height: 10.5rem; background-position: center 44%; }
   .admin-login-brand p br { display: none; }
 }
+
+.admin-account-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-account-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--glass-b);
+  overflow-wrap: anywhere;
+}
+
+.admin-account-list p,
+.admin-account-detail p { color: var(--muted); }
+
+.admin-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+}
+
+.admin-account-detail .admin-account-actions { margin-top: 1rem; }
+
+.admin-page .admin-account-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--admin-ink);
+  font-size: 0.87rem;
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.admin-page button.admin-danger { background: #a32241; }
+.admin-page button.admin-danger:hover { background: #801a32; }

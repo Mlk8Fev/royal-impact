@@ -5,17 +5,18 @@ require __DIR__ . '/includes/news.php';
 require __DIR__ . '/includes/news-layout.php';
 
 $db = ri_db();
-$pageSize = 6;
+$pageSize = 3;
 $total = (int) $db->query('SELECT COUNT(*) FROM posts')->fetchColumn();
 $lastPage = max(1, (int) ceil($total / $pageSize));
-$page = max(1, min($lastPage, filter_input(INPUT_GET, 'page', FILTER_VALIDATE_INT) ?: 1));
+$page = ri_page_number($lastPage);
 $list = $db->prepare('SELECT id, slug, category, title, summary, zone, event_date, start_time, end_time, location, published_at FROM posts ORDER BY published_at DESC, id DESC LIMIT ? OFFSET ?');
 $list->bindValue(1, $pageSize, PDO::PARAM_INT);
 $list->bindValue(2, ($page - 1) * $pageSize, PDO::PARAM_INT);
 $list->execute();
 $posts = $list->fetchAll();
 
-ri_head('Actualités', 'Retrouve les événements et les dernières nouvelles des zones Royal Impact.');
+$pageUrl = static fn (int $number): string => 'actualites.php' . ($number === 1 ? '' : '?page=' . $number);
+ri_head('Actualités', 'Retrouve les événements et les dernières nouvelles des zones Royal Impact.', canonicalPath: $pageUrl($page));
 ?>
 <section class="container news-list">
   <header class="news-intro">
@@ -29,12 +30,6 @@ ri_head('Actualités', 'Retrouve les événements et les dernières nouvelles de
 
   <?php if (!$posts): ?><p class="news-summary">Aucune publication pour le moment.</p><?php endif ?>
 
-  <?php if ($lastPage > 1): ?>
-  <nav class="news-pages" aria-label="Pagination des actualités">
-    <?php if ($page > 1): ?><a href="?page=<?= $page - 1 ?>">Précédente</a><?php endif ?>
-    <span>Page <?= $page ?> sur <?= $lastPage ?></span>
-    <?php if ($page < $lastPage): ?><a href="?page=<?= $page + 1 ?>">Suivante</a><?php endif ?>
-  </nav>
-  <?php endif ?>
+  <?php ri_pagination($page, $lastPage, $pageUrl, 'Pagination des actualités'); ?>
 </section>
 <?php ri_foot();
