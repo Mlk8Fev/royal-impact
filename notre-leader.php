@@ -7,6 +7,7 @@ require __DIR__ . '/includes/biographies.php';
 
 $leader = ri_biographies()['leader'];
 $e = 'ri_escape';
+$galleryPhotos = array_slice($leader['photos'], 1);
 
 ri_head('Notre leader — Richness Bamba', $leader['lead'], 'vision');
 ?>
@@ -41,6 +42,24 @@ ri_head('Notre leader — Richness Bamba', $leader['lead'], 'vision');
     </div>
   </section>
 
-  <?php ri_bio_gallery(array_slice($leader['photos'], 1), 'Richness Bamba en images') ?>
+  <?php if ($galleryPhotos): ?>
+  <section class="bio-section leader-carousel" aria-labelledby="leader-carousel-title" data-carousel>
+    <div class="leader-carousel-heading">
+      <h2 id="leader-carousel-title">Richness Bamba en images</h2>
+      <?php if (count($galleryPhotos) > 1): ?>
+      <div class="leader-carousel-controls" data-carousel-controls hidden>
+        <button type="button" aria-label="Photo précédente" aria-controls="leader-carousel-photos" data-carousel-prev>←</button>
+        <span role="status" data-carousel-count>1 / <?= count($galleryPhotos) ?></span>
+        <button type="button" aria-label="Photo suivante" aria-controls="leader-carousel-photos" data-carousel-next>→</button>
+      </div>
+      <?php endif ?>
+    </div>
+    <div class="leader-carousel-track" id="leader-carousel-photos" tabindex="0" role="group" aria-label="Photos de Richness Bamba" data-carousel-track>
+      <?php foreach ($galleryPhotos as $photo): ?>
+      <a href="<?= $e($photo['src']) ?>"><?php ri_bio_image($photo) ?></a>
+      <?php endforeach ?>
+    </div>
+  </section>
+  <?php endif ?>
 </div>
 <?php ri_foot();

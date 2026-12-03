@@ -35,11 +35,14 @@ function ri_head(string $title, string $description, string $section = 'news', ?
   <link rel="stylesheet" href="css/royal-impact.css?v=2">
   <link rel="stylesheet" href="css/actualites.css">
   <?php if ($section === 'zones' || $section === 'vision'): ?>
-  <link rel="stylesheet" href="css/biographies.css">
+  <link rel="stylesheet" href="css/biographies.css?v=2">
   <?php endif ?>
   <link rel="stylesheet" href="css/navigation.css?v=2">
   <script src="js/navigation.js" defer></script>
   <script src="js/actualites.js" defer></script>
+  <?php if ($section === 'vision'): ?>
+  <script src="js/leader-carousel.js" defer></script>
+  <?php endif ?>
 </head>
 <body class="news-page">
   <a class="skip-to-content" href="#contenu">Aller au contenu</a>
