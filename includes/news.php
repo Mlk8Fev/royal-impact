@@ -8,6 +8,7 @@ const RI_COLLECTION_SLUG = 'la-grande-collecte';
 require_once __DIR__ . '/database.php';
 require_once __DIR__ . '/zones.php';
 require_once __DIR__ . '/pagination.php';
+require_once __DIR__ . '/invitations.php';
 
 const RI_PHOTO_LIMIT = 2 * 1024 * 1024;
 

@@ -534,3 +534,15 @@ button.admin-nav-link { width: 100%; cursor: pointer; }
 
 .admin-page button.admin-danger { background: #a32241; }
 .admin-page button.admin-danger:hover { background: #801a32; }
+
+.admin-rsvp-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.admin-rsvp-contact span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}

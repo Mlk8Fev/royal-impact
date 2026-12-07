@@ -49,6 +49,11 @@ ri_head($post['title'], $post['summary'], 'news', $post);
         <p><?= nl2br($e($paragraph), false) ?></p>
         <?php endforeach ?>
       </div>
+      <?php if ($post['slug'] === RI_SEED_SLUG): ?>
+      <div class="news-article-actions">
+        <a class="news-button" href="<?= RI_INVITATION_PATH ?>">Confirmer ma présence</a>
+      </div>
+      <?php endif ?>
       <?php if ($post['slug'] === RI_COLLECTION_SLUG): ?>
       <div class="news-article-actions">
         <a class="news-button" href="tel:+2250702886260">Contribuer au +225 07 02 88 62 60</a>

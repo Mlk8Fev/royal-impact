@@ -1,0 +1,45 @@
+<?php
+declare(strict_types=1);
+
+$path = ri_admin_path('invitations');
+?>
+<header class="admin-view-heading admin-heading-with-action">
+  <div>
+    <h1>Inscriptions RADAH</h1>
+    <?php if ($rsvpReady): ?><p><?= $rsvpTotal ?> inscription<?= $rsvpTotal === 1 ? '' : 's' ?></p><?php endif ?>
+  </div>
+  <?php if ($rsvpReady): ?>
+  <a class="news-button" href="<?= $e($path . '&export=pdf') ?>">Exporter en PDF</a>
+  <?php endif ?>
+</header>
+<?php if (!$rsvpReady): ?>
+<p class="news-alert">Le suivi des inscriptions sera disponible après l’installation de la table MySQL des invitations.</p>
+<?php elseif (!$registrations): ?>
+<p class="admin-card">Aucune inscription pour le moment.</p>
+<?php else: ?>
+<section class="admin-card" aria-label="Liste des inscriptions">
+  <ul class="admin-account-list">
+    <?php foreach ($registrations as $row): ?>
+    <li>
+      <div>
+        <strong><?= $e($row['first_name'] . ' ' . $row['last_name']) ?></strong>
+        <p><?= $e($row['residence']) ?> · <?= $e(ri_date($row['registered_at'])) ?></p>
+        <?php $contactUrl = str_contains($row['contact'], '@')
+            ? 'mailto:' . str_replace('%40', '@', rawurlencode($row['contact']))
+            : 'tel:' . $row['contact']; ?>
+        <a href="<?= $e($contactUrl) ?>"><?= $e($row['contact']) ?></a>
+      </div>
+      <form class="admin-rsvp-contact" method="post" action="<?= $e($path . '&page=' . $rsvpPage) ?>">
+        <input type="hidden" name="csrf" value="<?= $csrf ?>">
+        <input type="hidden" name="action" value="rsvp-contacted">
+        <input type="hidden" name="registration" value="<?= (int) $row['id'] ?>">
+        <input type="hidden" name="contacted" value="<?= $row['contacted_at'] ? '0' : '1' ?>">
+        <span><?= $row['contacted_at'] ? 'Contacté' : 'À contacter' ?></span>
+        <button class="news-button news-button-secondary" type="submit"><?= $row['contacted_at'] ? 'Repasser à « À contacter »' : 'Marquer comme contacté' ?></button>
+      </form>
+    </li>
+    <?php endforeach ?>
+  </ul>
+  <?php ri_pagination($rsvpPage, $rsvpLastPage, static fn (int $number): string => $path . '&page=' . $number, 'Pagination des inscriptions'); ?>
+</section>
+<?php endif; ?>

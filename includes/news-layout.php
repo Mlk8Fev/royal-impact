@@ -33,7 +33,7 @@ function ri_head(string $title, string $description, string $section = 'news', ?
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/royal-impact.css?v=2">
-  <link rel="stylesheet" href="css/actualites.css?v=2">
+  <link rel="stylesheet" href="css/actualites.css?v=3">
   <?php if ($section === 'zones' || $section === 'vision'): ?>
   <link rel="stylesheet" href="css/biographies.css?v=3">
   <?php endif ?>
@@ -131,7 +131,12 @@ function ri_post_card(array $post, bool $showZone = true, bool $preview = false)
         </p>
         <?php endif ?>
         <?php if ($preview): ?>
-        <a class="news-button news-button-secondary" href="<?= $e($href) ?>"><?= $event ? 'Voir l’événement' : 'Lire l’article' ?></a>
+        <div class="news-article-actions">
+          <a class="news-button news-button-secondary" href="<?= $e($href) ?>"><?= $event ? 'Voir l’événement' : 'Lire l’article' ?></a>
+          <?php if ($post['slug'] === RI_SEED_SLUG): ?>
+          <a class="news-button" href="<?= RI_INVITATION_PATH ?>">Confirmer ma présence</a>
+          <?php endif ?>
+        </div>
         <?php endif ?>
       </div>
     </article>

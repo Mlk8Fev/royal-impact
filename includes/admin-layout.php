@@ -18,6 +18,7 @@ function ri_admin_views(bool $hasZone, bool $isAdmin): array
     }
     if ($isAdmin) {
         $views['responsables'] = ['Responsables', 'bi-people'];
+        $views['invitations'] = ['Inscriptions RADAH', 'bi-calendar-check'];
     }
     return $views;
 }
@@ -39,7 +40,7 @@ function ri_admin_head(string $title): void
   <link rel="stylesheet" href="css/bootstrap-icons.css">
   <link rel="stylesheet" href="css/royal-impact.css?v=2">
   <link rel="stylesheet" href="css/actualites.css?v=2">
-  <link rel="stylesheet" href="css/administration.css?v=2">
+  <link rel="stylesheet" href="css/administration.css?v=3">
   <script src="js/actualites.js" defer></script>
   <script src="js/administration.js" defer></script>
 </head>

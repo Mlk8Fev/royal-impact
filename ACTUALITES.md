@@ -51,3 +51,9 @@ Le menu public donne accès à **Zones d’impact** et **Notre leader**. Les bio
 Le [panneau d’administration](http://127.0.0.1:3457/espace-zones.php) s’ouvre par lien direct ou via le bouton Administration en pied de page. En local, sa mention « Base MySQL connectée » confirme que PHP lit la base. Une publication apparaît dans le fil général avec son label de zone et dans les actualités de sa propre fiche. Le fil affiche trois publications par page, de la plus récente à la plus ancienne. Le superadministrateur dispose d’une liste des responsables où il peut créer, consulter, modifier et supprimer un compte. La suppression d’un compte conserve ses publications.
 
 Pour ajouter les quatre nouvelles zones dans une base existante, réimporter database/schema.sql. Le schéma et les données initiales peuvent être réimportés sans écraser les fiches existantes.
+
+## Inscriptions RADAH
+
+Importer [database/invitations.sql](database/invitations.sql) dans la base existante avant de déployer la branche. Pour une installation neuve, l’importer après database/schema.sql. Le bouton de l’article RADAH et de sa carte d’actualité mène à inscription-radah.php.
+
+Le superadministrateur retrouve les inscriptions dans **Inscriptions RADAH**. Il peut ouvrir le contact par téléphone ou e-mail, indiquer qu’une personne a été contactée et exporter la liste complète en PDF. Le fichier contient des coordonnées personnelles et doit être conservé par l’équipe en charge du suivi.

@@ -26,6 +26,7 @@ $actionViews = [
     'create-leader' => 'responsables',
     'edit-leader' => 'responsables',
     'delete-leader' => 'responsables',
+    'rsvp-contacted' => 'invitations',
 ];
 $accountId = (int) (filter_input(INPUT_GET, 'compte', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 0);
 $error = '';
@@ -70,13 +71,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif ($leader && $leader['role'] === 'admin' && $action === 'delete-leader') {
             ri_delete_responsable($db, $accountId);
             $_SESSION['notice'] = 'Compte supprimé. Ses publications restent en ligne.';
+        } elseif ($leader && $leader['role'] === 'admin' && $action === 'rsvp-contacted') {
+            $event = ri_find_post($db, RI_SEED_SLUG);
+            $contacted = ri_field('contacted');
+            $id = filter_input(INPUT_POST, 'registration', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            if (!$event || !$id || !in_array($contacted, ['0', '1'], true) || !ri_rsvp_ready($db)) {
+                throw new DomainException('Impossible de mettre à jour cette inscription.');
+            }
+            $update = $db->prepare('UPDATE event_rsvps SET contacted_at = CASE WHEN ? = 1 THEN COALESCE(contacted_at, UTC_TIMESTAMP()) ELSE NULL END WHERE id = ? AND post_id = ?');
+            $update->execute([(int) $contacted, $id, $event['id']]);
         } else {
             http_response_code(403);
             throw new DomainException('Connecte-toi avec un compte autorisé.');
         }
 
         $destination = $action === 'publish' ? 'publications' : ($actionViews[$action] ?? 'accueil');
-        header('Location: ' . ri_admin_path($destination), true, 303);
+        $location = ri_admin_path($destination);
+        if ($action === 'rsvp-contacted') {
+            $location .= '&page=' . max(1, (int) filter_input(INPUT_GET, 'page', FILTER_VALIDATE_INT));
+        }
+        header('Location: ' . $location, true, 303);
         exit;
     } catch (DomainException $problem) {
         if (http_response_code() !== 403) {
@@ -99,6 +113,40 @@ $isAdmin = $leader && $leader['role'] === 'admin';
 $views = ri_admin_views($myZoneUrl !== null, $isAdmin);
 $requestedView = $actionViews[$action] ?? ($_GET['vue'] ?? '');
 $view = $leader && is_string($requestedView) && isset($views[$requestedView]) ? $requestedView : 'accueil';
+$exportRsvp = ($_GET['export'] ?? '') === 'pdf';
+if ($exportRsvp && $view !== 'invitations') {
+    http_response_code(403);
+    exit('Accès réservé au superadministrateur.');
+}
+if ($view === 'invitations') {
+    $event = ri_find_post($db, RI_SEED_SLUG);
+    $rsvpReady = $event && ri_rsvp_ready($db);
+    if ($rsvpReady) {
+        $count = $db->prepare('SELECT COUNT(*) FROM event_rsvps WHERE post_id = ?');
+        $count->execute([$event['id']]);
+        $rsvpTotal = (int) $count->fetchColumn();
+        $rsvpLimit = 25;
+        $rsvpLastPage = max(1, (int) ceil($rsvpTotal / $rsvpLimit));
+        $rsvpPage = ri_page_number($rsvpLastPage);
+        $sql = 'SELECT id, first_name, last_name, contact, residence, registered_at, contacted_at
+                FROM event_rsvps WHERE post_id = ? ORDER BY id DESC';
+        $query = $db->prepare($exportRsvp ? $sql : $sql . ' LIMIT ? OFFSET ?');
+        $query->bindValue(1, (int) $event['id'], PDO::PARAM_INT);
+        if (!$exportRsvp) {
+            $query->bindValue(2, $rsvpLimit, PDO::PARAM_INT);
+            $query->bindValue(3, ($rsvpPage - 1) * $rsvpLimit, PDO::PARAM_INT);
+        }
+        $query->execute();
+        if ($exportRsvp) {
+            require __DIR__ . '/includes/invitations-pdf.php';
+            ri_download_rsvp_pdf($query, $rsvpTotal);
+        }
+        $registrations = $query->fetchAll();
+    } elseif ($exportRsvp) {
+        http_response_code(503);
+        exit('L’export des inscriptions est indisponible.');
+    }
+}
 $recent = [];
 $publicationPage = $publicationLastPage = 1;
 if ($leader && in_array($view, ['accueil', 'publications'], true)) {
@@ -312,6 +360,8 @@ ri_admin_head($title);
     </form>
     <?php elseif ($view === 'responsables'): ?>
       <?php require __DIR__ . '/includes/admin-accounts-view.php'; ?>
+    <?php elseif ($view === 'invitations'): ?>
+      <?php require __DIR__ . '/includes/admin-invitations-view.php'; ?>
     <?php endif ?>
   </main>
 </div>
