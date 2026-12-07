@@ -33,7 +33,7 @@ function ri_head(string $title, string $description, string $section = 'news', ?
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/royal-impact.css?v=2">
-  <link rel="stylesheet" href="css/actualites.css?v=4">
+  <link rel="stylesheet" href="css/actualites.css?v=5">
   <?php if ($section === 'zones' || $section === 'vision'): ?>
   <link rel="stylesheet" href="css/biographies.css?v=3">
   <?php endif ?>
