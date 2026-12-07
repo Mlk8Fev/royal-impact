@@ -807,7 +807,7 @@
   </style>
   <link rel="stylesheet" href="css/royal-impact.css?v=2">
   <link rel="stylesheet" href="css/navigation.css?v=2">
-  <script src="js/navigation.js" defer></script>
+  <script src="js/navigation.js?v=3" defer></script>
 </head>
 <body class="home-page">
 
@@ -929,8 +929,8 @@
         <img src="images/ADN.PNG" class="proj-logo" alt="Arche de Noé">
         <h3>Arche de Noé</h3>
         <p>ADN est un système de partenariat financier destiné à toutes les zones d'influence de Royal Impact ainsi qu'au grand public. Il sert à organiser les programmes et à poser des actions sociales concrètes.</p>
-        <a href="ADN.php" class="proj-link">Voir le projet <i class="bi bi-arrow-right"></i></a><br><br>
-        <a href="fairedon.php" class="proj-link" style="color:var(--muted);font-size:12px;">Semer dans Arche de Noé <i class="bi bi-arrow-right"></i></a>
+        <a href="ADN" class="proj-link">Voir le projet <i class="bi bi-arrow-right"></i></a><br><br>
+        <a href="fairedon" class="proj-link" style="color:var(--muted);font-size:12px;">Semer dans Arche de Noé <i class="bi bi-arrow-right"></i></a>
       </div>
 
       <div class="proj-card reveal d2">
@@ -971,7 +971,7 @@
       </div>
       <div class="reveal-right">
         <p class="sec-sub">Découvre les équipes de Royal Impact et leurs actions en Afrique, en Europe et en Amérique du Nord.</p>
-        <a class="btn-o zone-directory-link" href="zones.php">Découvrir les zones d’impact</a>
+        <a class="btn-o zone-directory-link" href="zones">Découvrir les zones d’impact</a>
       </div>
     </div>
     <div class="zones-grid">
@@ -1045,10 +1045,10 @@
         <a href="https://chat.whatsapp.com/EZkCDRBq8yf1sJXK7z80JJ" class="btn-wa">
           <i class="bi bi-whatsapp"></i> Rejoindre via WhatsApp
         </a>
-        <a href="biblio.php" class="btn-o">
+        <a href="biblio" class="btn-o">
           <i class="bi bi-book-fill"></i> Bibliothèque Royale
         </a>
-        <a href="semerRI.php" class="btn-o">
+        <a href="semerRI" class="btn-o">
           <i class="bi bi-coin"></i> Semer dans Royal Impact
         </a>
       </div>
@@ -1079,10 +1079,10 @@
       <nav class="footer-nav">
         <a href="#about">À Propos</a>
         <a href="#projects">Projets</a>
-        <a href="zones.php">Zones d’impact</a>
-        <a href="ADN.php">Arche de Noé</a>
-        <a href="biblio.php">Bibliothèque</a>
-        <a href="semerRI.php">Faire un Don</a>
+        <a href="zones">Zones d’impact</a>
+        <a href="ADN">Arche de Noé</a>
+        <a href="biblio">Bibliothèque</a>
+        <a href="semerRI">Faire un Don</a>
         <?php require __DIR__ . '/includes/admin-footer-link.php'; ?>
       </nav>
       <p class="footer-copy">© 2024 Royal Impact — Tous droits réservés.</p>

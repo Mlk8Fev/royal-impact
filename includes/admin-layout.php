@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 function ri_admin_path(string $view): string
 {
-    return $view === 'accueil' ? 'espace-zones.php' : 'espace-zones.php?vue=' . rawurlencode($view);
+    return $view === 'accueil' ? 'espace-zones' : 'espace-zones?vue=' . rawurlencode($view);
 }
 
 function ri_admin_views(bool $hasZone, bool $isAdmin): array

@@ -34,7 +34,7 @@ ri_head('Notre leader — Richness Bamba', $leader['lead'], 'vision');
         <div>
           <p><?= $e($paragraph) ?></p>
           <?php if ($heading === 'Engagement social'): ?>
-          <a href="ADN.php">Découvrir l’Arche de Noé</a>
+          <a href="ADN">Découvrir l’Arche de Noé</a>
           <?php endif ?>
         </div>
       </section>

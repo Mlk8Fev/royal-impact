@@ -15,7 +15,7 @@ $list->bindValue(2, ($page - 1) * $pageSize, PDO::PARAM_INT);
 $list->execute();
 $posts = $list->fetchAll();
 
-$pageUrl = static fn (int $number): string => 'actualites.php' . ($number === 1 ? '' : '?page=' . $number);
+$pageUrl = static fn (int $number): string => 'actualites' . ($number === 1 ? '' : '?page=' . $number);
 ri_head('Actualités', 'Retrouve les événements et les dernières nouvelles des zones Royal Impact.', canonicalPath: $pageUrl($page));
 ?>
 <section class="container news-list">

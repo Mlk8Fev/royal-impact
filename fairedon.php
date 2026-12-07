@@ -150,7 +150,7 @@
   </style>
   <link rel="stylesheet" href="css/royal-impact.css?v=2">
   <link rel="stylesheet" href="css/navigation.css?v=2">
-  <script src="js/navigation.js" defer></script>
+  <script src="js/navigation.js?v=3" defer></script>
 </head>
 <body>
 
@@ -168,7 +168,7 @@
       <p class="hero-sub">Chaque don, même ponctuel, est précieux. Sème ce que tu peux, et sois assuré que Dieu te bénira pour ta générosité.</p>
       <div class="hero-cta" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
         <a href="#methodes" class="btn-g"><i class="bi bi-heart-fill"></i> Voir les méthodes de don</a>
-        <a href="ADN.php" class="btn-o"><i class="bi bi-arrow-left"></i> Retour à l'ADN</a>
+        <a href="ADN" class="btn-o"><i class="bi bi-arrow-left"></i> Retour à l'ADN</a>
       </div>
     </div>
   </div>
@@ -206,7 +206,7 @@
         <ul style="display:flex;flex-direction:column;gap:10px;">
           <li style="display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-size:14px;">
             <i class="bi bi-check-circle-fill" style="color:var(--gold);margin-top:3px;flex-shrink:0;"></i>
-            <span>Adhère au <a href="semerRI.php" style="color:var(--gold);font-weight:600;">Projet ADN</a> pour un soutien régulier à la mission d'évangélisation.</span>
+            <span>Adhère au <a href="semerRI" style="color:var(--gold);font-weight:600;">Projet ADN</a> pour un soutien régulier à la mission d'évangélisation.</span>
           </li>
           <li style="display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-size:14px;">
             <i class="bi bi-check-circle-fill" style="color:var(--gold);margin-top:3px;flex-shrink:0;"></i>
@@ -279,8 +279,8 @@
       <h2>Chaque graine plantée <span class="gold">porte du fruit</span></h2>
       <p>Que tu sèmes 500 F ou 500 000 F, ton don a le même poids aux yeux de Dieu. Merci de faire partie de cette aventure d'amour concret.</p>
       <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
-        <a href="ADN.php" class="btn-o"><i class="bi bi-arrow-left"></i> Retour à l'Arche de Noé</a>
-        <a href="semerRI.php" class="btn-g"><i class="bi bi-coin"></i> Semer dans Royal Impact</a>
+        <a href="ADN" class="btn-o"><i class="bi bi-arrow-left"></i> Retour à l'Arche de Noé</a>
+        <a href="semerRI" class="btn-g"><i class="bi bi-coin"></i> Semer dans Royal Impact</a>
       </div>
     </div>
   </div>
@@ -294,11 +294,11 @@
         <b>Royal Impact</b>
       </div>
       <nav class="footer-nav">
-        <a href="index.php">Accueil</a>
-        <a href="ADN.php">Arche de Noé</a>
-        <a href="fairedon.php">Faire un Don</a>
-        <a href="semerRI.php">Semer dans RI</a>
-        <a href="biblio.php">Bibliothèque</a>
+        <a href="./">Accueil</a>
+        <a href="ADN">Arche de Noé</a>
+        <a href="fairedon">Faire un Don</a>
+        <a href="semerRI">Semer dans RI</a>
+        <a href="biblio">Bibliothèque</a>
         <?php require __DIR__ . '/includes/admin-footer-link.php'; ?>
       </nav>
       <p class="footer-copy">© 2024 Royal Impact — Tous droits réservés.</p>

@@ -13,7 +13,7 @@ if (!$post) {
     ?>
     <section class="container news-intro">
       <h1>Article introuvable</h1>
-      <a class="news-button" href="actualites.php">Voir les actualités</a>
+      <a class="news-button" href="actualites">Voir les actualités</a>
     </section>
     <?php ri_foot();
     exit;
@@ -34,7 +34,7 @@ $e = 'ri_escape';
 ri_head($post['title'], $post['summary'], 'news', $post);
 ?>
 <article class="container news-article">
-  <a class="news-back" href="actualites.php">Toutes les actualités</a>
+  <a class="news-back" href="actualites">Toutes les actualités</a>
   <div class="news-article-grid">
     <figure class="news-article-picture">
       <img src="<?= $e(ri_photo_path($post)) ?>" alt="<?= $e($coverAlt) ?>" fetchpriority="high">

@@ -122,7 +122,7 @@ ri_admin_head($title);
 ?>
 <?php if (!$leader): ?>
 <header class="admin-login-bar">
-  <a class="admin-home-link" href="index.php"><i class="bi bi-arrow-left" aria-hidden="true"></i> Voir le site</a>
+  <a class="admin-home-link" href="./"><i class="bi bi-arrow-left" aria-hidden="true"></i> Voir le site</a>
   <?php if ($localSetup): ?><span class="admin-db"><span></span> Base MySQL connectée</span><?php endif ?>
 </header>
 <main id="contenu" class="admin-sign-in">
@@ -136,7 +136,7 @@ ri_admin_head($title);
       <p><?= $canSetup ? 'Crée le compte qui pourra ajouter les responsables de zone.' : 'Connecte-toi pour publier les nouvelles de ta zone.' ?></p>
     </header>
     <?php ri_admin_alerts($error, $notice); ?>
-    <form class="news-form admin-login-form" method="post" action="espace-zones.php">
+    <form class="news-form admin-login-form" method="post" action="espace-zones">
       <input type="hidden" name="csrf" value="<?= $csrf ?>">
       <input type="hidden" name="action" value="<?= $canSetup ? 'setup' : 'login' ?>">
       <?php if ($canSetup && !$localSetup): ?>
@@ -173,7 +173,7 @@ ri_admin_head($title);
     </div>
   </header>
   <aside class="admin-sidebar" id="admin-sidebar">
-    <a class="admin-brand" href="espace-zones.php">
+    <a class="admin-brand" href="espace-zones">
       <img src="images/1blanc.png" width="666" height="275" alt="Royal Impact">
       <span>Espace zones</span>
     </a>
@@ -185,10 +185,10 @@ ri_admin_head($title);
       <?php endforeach ?>
     </nav>
     <div class="admin-sidebar-actions">
-      <a class="admin-nav-link" href="index.php">
+      <a class="admin-nav-link" href="./">
         <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Voir le site
       </a>
-      <form method="post" action="espace-zones.php">
+      <form method="post" action="espace-zones">
         <input type="hidden" name="csrf" value="<?= $csrf ?>">
         <input type="hidden" name="action" value="logout">
         <button class="admin-nav-link" type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Se déconnecter</button>
@@ -242,7 +242,7 @@ ri_admin_head($title);
           <?php if ($isAdmin): ?>
           <a href="<?= ri_admin_path('responsables') ?>"><i class="bi bi-people" aria-hidden="true"></i><span>Ajouter un responsable</span></a>
           <?php endif ?>
-          <a href="actualites.php"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>Actualités du site</span></a>
+          <a href="actualites"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>Actualités du site</span></a>
         </div>
       </section>
     </div>
@@ -260,7 +260,7 @@ ri_admin_head($title);
       <h1>Nouvelle publication</h1>
       <p>L’article apparaîtra dans les actualités avec le nom de ta zone.</p>
     </header>
-    <form class="news-form" method="post" action="espace-zones.php?vue=nouvelle" enctype="multipart/form-data" data-publisher>
+    <form class="news-form" method="post" action="espace-zones?vue=nouvelle" enctype="multipart/form-data" data-publisher>
       <input type="hidden" name="csrf" value="<?= $csrf ?>">
       <input type="hidden" name="action" value="publish">
       <input type="hidden" name="MAX_FILE_SIZE" value="<?= RI_PHOTO_LIMIT ?>">
@@ -297,7 +297,7 @@ ri_admin_head($title);
         <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Voir la fiche publique
       </a>
     </header>
-    <form class="news-form" method="post" action="espace-zones.php?vue=zone" enctype="multipart/form-data">
+    <form class="news-form" method="post" action="espace-zones?vue=zone" enctype="multipart/form-data">
       <input type="hidden" name="csrf" value="<?= $csrf ?>">
       <input type="hidden" name="action" value="update-zone">
       <input type="hidden" name="MAX_FILE_SIZE" value="<?= RI_PHOTO_LIMIT ?>">

@@ -6,5 +6,13 @@ DirectoryIndex index.php
     RewriteRule ^(?:\.git|\.claude|config|data|database|includes|scripts)(?:/|$) - [F,L,NC]
     RewriteRule ^(?:ACTUALITES\.md|router\.php|error_log|\.env(?:\..*)?)$ - [F,L,NC]
 
-    RewriteRule ^(index|ADN|biblio|fairedon|semerRI)\.html$ $1.php [R=301,L]
+    RewriteCond %{THE_REQUEST} \s/+[^\s?]*\.(?:php|html)(?:[?\s])
+    RewriteRule ^index\.(?:php|html)$ / [R=308,L]
+
+    RewriteRule ^(ADN|biblio|fairedon|semerRI)\.html$ /$1 [R=308,L]
+
+    RewriteCond %{THE_REQUEST} \s/+[^\s?]*\.php(?:[?\s])
+    RewriteRule ^(ADN|biblio|fairedon|semerRI|actualites|article|espace-zones|notre-leader|photo|zone|zones|inscription-radah)\.php$ /$1 [R=308,L]
+
+    RewriteRule ^(ADN|biblio|fairedon|semerRI|actualites|article|espace-zones|notre-leader|photo|zone|zones|inscription-radah)$ $1.php [L]
 </IfModule>

@@ -14,7 +14,7 @@ if (!$zone || !$zone['listed']) {
     ?>
     <section class="container news-intro">
       <h1>Zone introuvable</h1>
-      <a class="news-button" href="zones.php">Voir les zones d’impact</a>
+      <a class="news-button" href="zones">Voir les zones d’impact</a>
     </section>
     <?php ri_foot();
     exit;
@@ -45,7 +45,7 @@ $e = 'ri_escape';
 ri_head('Zone d’impact ' . $title, $lead ?: 'Présentation et actualités de Royal Impact à ' . $title . '.', 'zones');
 ?>
 <div class="container bio-page">
-  <a class="news-back" href="zones.php">Toutes les zones d’impact</a>
+  <a class="news-back" href="zones">Toutes les zones d’impact</a>
   <header class="bio-hero">
     <div class="bio-hero-text">
       <?php if (!empty($profile['logo']) && ($photos || $zone['has_cover'])): ?>

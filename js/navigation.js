@@ -11,19 +11,19 @@ if (siteHeader) {
   }
 
   function markCurrentLink() {
-    const page = window.location.pathname.split('/').pop() || 'index.php';
+    const page = window.location.pathname.split('/').pop() || './';
     const parents = {
-      'article.php': 'actualites.php',
-      'zone.php': 'zones.php',
-      'fairedon.php': 'ADN.php',
+      'article': 'actualites',
+      'zone': 'zones',
+      'fairedon': 'ADN',
     };
-    const current = page === 'index.php'
+    const current = page === './'
       ? page + (window.location.hash || '#hero')
       : (parents[page] || page);
 
     for (const link of links) {
       if (link.getAttribute('href') === current) {
-        link.setAttribute('aria-current', page === 'index.php' ? 'location' : 'page');
+        link.setAttribute('aria-current', page === './' ? 'location' : 'page');
       } else {
         link.removeAttribute('aria-current');
       }

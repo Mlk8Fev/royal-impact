@@ -154,7 +154,7 @@
 <noscript><style>#pre {display:none} .reveal {opacity:1;transform:none}</style></noscript>
   <link rel="stylesheet" href="css/royal-impact.css?v=2">
   <link rel="stylesheet" href="css/navigation.css?v=2">
-  <script src="js/navigation.js" defer></script>
+  <script src="js/navigation.js?v=3" defer></script>
 </head>
 <body>
 
@@ -181,11 +181,11 @@
         <b>Royal Impact</b>
       </div>
       <nav class="footer-nav">
-        <a href="index.php">Accueil</a>
-        <a href="ADN.php">Arche de Noé</a>
-        <a href="fairedon.php">Faire un Don</a>
-        <a href="semerRI.php">Semer dans RI</a>
-        <a href="biblio.php">Bibliothèque</a>
+        <a href="./">Accueil</a>
+        <a href="ADN">Arche de Noé</a>
+        <a href="fairedon">Faire un Don</a>
+        <a href="semerRI">Semer dans RI</a>
+        <a href="biblio">Bibliothèque</a>
         <?php require __DIR__ . '/includes/admin-footer-link.php'; ?>
       </nav>
       <p class="footer-copy">© 2024 Royal Impact — Tous droits réservés.</p>

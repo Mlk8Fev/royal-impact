@@ -30,7 +30,7 @@ function ri_zone_key(string $name): string
 
 function ri_zone_path(string $slug): string
 {
-    return 'zone.php?slug=' . rawurlencode($slug);
+    return 'zone?slug=' . rawurlencode($slug);
 }
 
 function ri_zone_find(PDO $db, string $slug): ?array
@@ -55,7 +55,7 @@ function ri_register_zone(PDO $db, string $name, string $country = 'Autres zones
 function ri_zone_cover(array $zone): string
 {
     return $zone['has_cover']
-        ? 'photo.php?zone=' . rawurlencode($zone['slug'])
+        ? 'photo?zone=' . rawurlencode($zone['slug'])
         : 'images/' . rawurlencode($zone['image']);
 }
 
