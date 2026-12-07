@@ -40,7 +40,7 @@ function ri_admin_head(string $title): void
   <link rel="stylesheet" href="css/bootstrap-icons.css">
   <link rel="stylesheet" href="css/royal-impact.css?v=2">
   <link rel="stylesheet" href="css/actualites.css?v=2">
-  <link rel="stylesheet" href="css/administration.css?v=4">
+  <link rel="stylesheet" href="css/administration.css?v=5">
   <script src="js/actualites.js" defer></script>
   <script src="js/administration.js" defer></script>
 </head>

@@ -4,9 +4,7 @@ declare(strict_types=1);
 $path = ri_admin_path('invitations');
 ?>
 <header class="admin-view-heading admin-heading-with-action">
-  <div>
-    <h1>Inscriptions RADAH</h1>
-    </div>
+  <h1>Inscriptions RADAH</h1>
   <?php if ($rsvpReady): ?>
   <a class="news-button" href="<?= $e($path . '&export=pdf') ?>">Exporter en PDF</a>
   <?php endif ?>
@@ -23,7 +21,7 @@ $path = ri_admin_path('invitations');
 <?php elseif (!$registrations): ?>
 <p class="admin-card">Aucune inscription pour le moment.</p>
 <?php else: ?>
-<section class="admin-card" aria-label="Liste des inscriptions">
+<section class="admin-card" id="liste-inscrits" aria-label="Liste des inscriptions">
   <ul class="admin-account-list">
     <?php foreach ($registrations as $row): ?>
     <li>
@@ -47,6 +45,15 @@ $path = ri_admin_path('invitations');
     </li>
     <?php endforeach ?>
   </ul>
-  <?php ri_pagination($rsvpPage, $rsvpLastPage, static fn (int $number): string => $path . '&page=' . $number, 'Pagination des inscriptions'); ?>
+  <?php $rsvpStart = ($rsvpPage - 1) * $rsvpLimit + 1; ?>
+  <footer class="rsvp-pagination">
+    <p>Inscriptions <?= $rsvpStart ?> à <?= $rsvpStart + count($registrations) - 1 ?> sur <?= $rsvpTotal ?></p>
+    <?php ri_pagination(
+        $rsvpPage,
+        $rsvpLastPage,
+        static fn (int $number): string => $path . '&page=' . $number . '#liste-inscrits',
+        'Pagination des inscriptions'
+    ); ?>
+  </footer>
 </section>
 <?php endif; ?>

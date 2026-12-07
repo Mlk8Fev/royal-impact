@@ -576,3 +576,21 @@ button.admin-nav-link { width: 100%; cursor: pointer; }
 
 .rsvp-badge-confirmed { background: #def3e9; color: #16553e; }
 .rsvp-badge-tentative { background: #fbebc9; color: #714600; }
+
+.rsvp-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding-top: 1rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.rsvp-pagination .news-pages { margin: 0; }
+
+.rsvp-pagination [aria-current="page"] {
+  color: var(--admin-ink);
+  background: var(--navy-3);
+}

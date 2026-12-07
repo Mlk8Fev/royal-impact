@@ -88,7 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $destination = $action === 'publish' ? 'publications' : ($actionViews[$action] ?? 'accueil');
         $location = ri_admin_path($destination);
         if ($action === 'rsvp-contacted') {
-            $location .= '&page=' . max(1, (int) filter_input(INPUT_GET, 'page', FILTER_VALIDATE_INT));
+            $location .= '&page=' . max(1, (int) filter_input(INPUT_GET, 'page', FILTER_VALIDATE_INT)) . '#liste-inscrits';
         }
         header('Location: ' . $location, true, 303);
         exit;
@@ -126,7 +126,7 @@ if ($view === 'invitations') {
         $count->execute([$event['id']]);
         $rsvpStats = array_replace(['confirmed' => 0, 'tentative' => 0], $count->fetchAll(PDO::FETCH_KEY_PAIR));
         $rsvpTotal = array_sum($rsvpStats);
-        $rsvpLimit = 25;
+        $rsvpLimit = 10;
         $rsvpLastPage = max(1, (int) ceil($rsvpTotal / $rsvpLimit));
         $rsvpPage = ri_page_number($rsvpLastPage);
         $sql = 'SELECT id, first_name, last_name, contact, residence, attendance, registered_at, contacted_at
