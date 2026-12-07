@@ -71,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif ($leader && $leader['role'] === 'admin' && $action === 'delete-leader') {
             ri_delete_responsable($db, $accountId);
             $_SESSION['notice'] = 'Compte supprimé. Ses publications restent en ligne.';
-        } elseif ($leader && $leader['role'] === 'admin' && $action === 'rsvp-contacted') {
+        } elseif ($leader && $action === 'rsvp-contacted') {
             $event = ri_find_post($db, RI_SEED_SLUG);
             $contacted = ri_field('contacted');
             $id = filter_input(INPUT_POST, 'registration', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
@@ -116,19 +116,20 @@ $view = $leader && is_string($requestedView) && isset($views[$requestedView]) ? 
 $exportRsvp = ($_GET['export'] ?? '') === 'pdf';
 if ($exportRsvp && $view !== 'invitations') {
     http_response_code(403);
-    exit('Accès réservé au superadministrateur.');
+    exit('Connecte-toi pour accéder aux inscriptions.');
 }
 if ($view === 'invitations') {
     $event = ri_find_post($db, RI_SEED_SLUG);
     $rsvpReady = $event && ri_rsvp_ready($db);
     if ($rsvpReady) {
-        $count = $db->prepare('SELECT COUNT(*) FROM event_rsvps WHERE post_id = ?');
+        $count = $db->prepare('SELECT attendance, COUNT(*) AS total FROM event_rsvps WHERE post_id = ? GROUP BY attendance');
         $count->execute([$event['id']]);
-        $rsvpTotal = (int) $count->fetchColumn();
+        $rsvpStats = array_replace(['confirmed' => 0, 'tentative' => 0], $count->fetchAll(PDO::FETCH_KEY_PAIR));
+        $rsvpTotal = array_sum($rsvpStats);
         $rsvpLimit = 25;
         $rsvpLastPage = max(1, (int) ceil($rsvpTotal / $rsvpLimit));
         $rsvpPage = ri_page_number($rsvpLastPage);
-        $sql = 'SELECT id, first_name, last_name, contact, residence, registered_at, contacted_at
+        $sql = 'SELECT id, first_name, last_name, contact, residence, attendance, registered_at, contacted_at
                 FROM event_rsvps WHERE post_id = ? ORDER BY id DESC';
         $query = $db->prepare($exportRsvp ? $sql : $sql . ' LIMIT ? OFFSET ?');
         $query->bindValue(1, (int) $event['id'], PDO::PARAM_INT);
@@ -139,7 +140,7 @@ if ($view === 'invitations') {
         $query->execute();
         if ($exportRsvp) {
             require __DIR__ . '/includes/invitations-pdf.php';
-            ri_download_rsvp_pdf($query, $rsvpTotal);
+            ri_download_rsvp_pdf($query, $rsvpStats);
         }
         $registrations = $query->fetchAll();
     } elseif ($exportRsvp) {
@@ -170,7 +171,7 @@ ri_admin_head($title);
 ?>
 <?php if (!$leader): ?>
 <header class="admin-login-bar">
-  <a class="admin-home-link" href="index.php"><i class="bi bi-arrow-left" aria-hidden="true"></i> Voir le site</a>
+  <a class="admin-home-link" href="./"><i class="bi bi-arrow-left" aria-hidden="true"></i> Voir le site</a>
   <?php if ($localSetup): ?><span class="admin-db"><span></span> Base MySQL connectée</span><?php endif ?>
 </header>
 <main id="contenu" class="admin-sign-in">
@@ -184,7 +185,7 @@ ri_admin_head($title);
       <p><?= $canSetup ? 'Crée le compte qui pourra ajouter les responsables de zone.' : 'Connecte-toi pour publier les nouvelles de ta zone.' ?></p>
     </header>
     <?php ri_admin_alerts($error, $notice); ?>
-    <form class="news-form admin-login-form" method="post" action="espace-zones.php">
+    <form class="news-form admin-login-form" method="post" action="espace-zones">
       <input type="hidden" name="csrf" value="<?= $csrf ?>">
       <input type="hidden" name="action" value="<?= $canSetup ? 'setup' : 'login' ?>">
       <?php if ($canSetup && !$localSetup): ?>
@@ -221,7 +222,7 @@ ri_admin_head($title);
     </div>
   </header>
   <aside class="admin-sidebar" id="admin-sidebar">
-    <a class="admin-brand" href="espace-zones.php">
+    <a class="admin-brand" href="espace-zones">
       <img src="images/1blanc.png" width="666" height="275" alt="Royal Impact">
       <span>Espace zones</span>
     </a>
@@ -233,10 +234,10 @@ ri_admin_head($title);
       <?php endforeach ?>
     </nav>
     <div class="admin-sidebar-actions">
-      <a class="admin-nav-link" href="index.php">
+      <a class="admin-nav-link" href="./">
         <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Voir le site
       </a>
-      <form method="post" action="espace-zones.php">
+      <form method="post" action="espace-zones">
         <input type="hidden" name="csrf" value="<?= $csrf ?>">
         <input type="hidden" name="action" value="logout">
         <button class="admin-nav-link" type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Se déconnecter</button>
@@ -290,7 +291,7 @@ ri_admin_head($title);
           <?php if ($isAdmin): ?>
           <a href="<?= ri_admin_path('responsables') ?>"><i class="bi bi-people" aria-hidden="true"></i><span>Ajouter un responsable</span></a>
           <?php endif ?>
-          <a href="actualites.php"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>Actualités du site</span></a>
+          <a href="actualites"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>Actualités du site</span></a>
         </div>
       </section>
     </div>
@@ -308,7 +309,7 @@ ri_admin_head($title);
       <h1>Nouvelle publication</h1>
       <p>L’article apparaîtra dans les actualités avec le nom de ta zone.</p>
     </header>
-    <form class="news-form" method="post" action="espace-zones.php?vue=nouvelle" enctype="multipart/form-data" data-publisher>
+    <form class="news-form" method="post" action="espace-zones?vue=nouvelle" enctype="multipart/form-data" data-publisher>
       <input type="hidden" name="csrf" value="<?= $csrf ?>">
       <input type="hidden" name="action" value="publish">
       <input type="hidden" name="MAX_FILE_SIZE" value="<?= RI_PHOTO_LIMIT ?>">
@@ -345,7 +346,7 @@ ri_admin_head($title);
         <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Voir la fiche publique
       </a>
     </header>
-    <form class="news-form" method="post" action="espace-zones.php?vue=zone" enctype="multipart/form-data">
+    <form class="news-form" method="post" action="espace-zones?vue=zone" enctype="multipart/form-data">
       <input type="hidden" name="csrf" value="<?= $csrf ?>">
       <input type="hidden" name="action" value="update-zone">
       <input type="hidden" name="MAX_FILE_SIZE" value="<?= RI_PHOTO_LIMIT ?>">

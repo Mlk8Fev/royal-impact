@@ -36,13 +36,13 @@ ri_head('Inscription à RADAH', 'Confirme ta présence à RADAH, quatrième édi
 <section class="container news-list">
   <a class="news-back" href="<?= $e(ri_article_path(RI_SEED_SLUG)) ?>">Retour à l’événement RADAH</a>
   <header class="news-intro">
-    <h1><?= $registered ? 'Présence confirmée' : 'Confirmer ma présence à RADAH' ?></h1>
+    <h1><?= $registered ? 'Inscription enregistrée' : 'S’inscrire à RADAH' ?></h1>
     <?php if ($event): ?><?php ri_event_facts($event); ?><?php endif ?>
   </header>
   <?php if (!$ready): ?>
   <p class="news-alert" role="status">Les inscriptions sont momentanément indisponibles. Réessaie plus tard.</p>
   <?php elseif ($registered): ?>
-  <p class="news-alert" role="status">Merci, ta présence à RADAH a bien été enregistrée.</p>
+  <p class="news-alert" role="status">Merci, ton inscription à RADAH a bien été enregistrée.</p>
   <a class="news-button news-button-secondary" href="<?= $e(ri_article_path(RI_SEED_SLUG)) ?>">Voir les détails de RADAH</a>
   <?php else: ?>
   <?php if ($error): ?><p class="news-alert news-alert-error" role="alert"><?= $e($error) ?></p><?php endif ?>
@@ -60,7 +60,18 @@ ri_head('Inscription à RADAH', 'Confirme ta présence à RADAH, quatrième édi
       <small>Indique ta commune ou ta ville.</small>
     </label>
     <p class="news-summary">Royal Impact utilise ces informations pour organiser RADAH et te recontacter au sujet de l’événement.</p>
-    <button class="news-button" type="submit">Confirmer ma présence</button>
+    <fieldset class="rsvp-attendance">
+      <legend>Ta présence à RADAH</legend>
+      <label>
+        <input type="radio" name="attendance" value="confirmed" required <?= ri_field('attendance') === 'confirmed' ? 'checked' : '' ?>>
+        <span>Je confirme entièrement ma présence</span>
+      </label>
+      <label>
+        <input type="radio" name="attendance" value="tentative" required <?= ri_field('attendance') === 'tentative' ? 'checked' : '' ?>>
+        <span>Je m’inscris sans confirmer à 100 %</span>
+      </label>
+    </fieldset>
+    <button class="news-button" type="submit">Enregistrer mon choix</button>
   </form>
   <?php endif ?>
 </section>

@@ -37,7 +37,7 @@ function ri_url(string $path): string
 
 function ri_article_path(string $slug): string
 {
-    return 'article.php?slug=' . rawurlencode($slug);
+    return 'article?slug=' . rawurlencode($slug);
 }
 
 function ri_photo_path(array $post, int $position = 1): string
@@ -45,7 +45,7 @@ function ri_photo_path(array $post, int $position = 1): string
     return match ($post['slug']) {
         RI_SEED_SLUG => 'images/actualites/radah-2026.jpg',
         RI_COLLECTION_SLUG => 'images/actualites/la-grande-collecte.jpg',
-        default => 'photo.php?article=' . (int) $post['id'] . '&photo=' . $position,
+        default => 'photo?article=' . (int) $post['id'] . '&photo=' . $position,
     };
 }
 

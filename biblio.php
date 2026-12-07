@@ -278,7 +278,7 @@
   </style>
   <link rel="stylesheet" href="css/royal-impact.css?v=2">
   <link rel="stylesheet" href="css/navigation.css?v=2">
-  <script src="js/navigation.js" defer></script>
+  <script src="js/navigation.js?v=3" defer></script>
 </head>
 <body class="library-page">
 
@@ -366,7 +366,7 @@
         <a href="https://chat.whatsapp.com/EZkCDRBq8yf1sJXK7z80JJ" class="btn-g">
           <i class="bi bi-whatsapp"></i> Rejoindre WhatsApp
         </a>
-        <a href="index.php" style="display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--text);font-family:var(--disp);font-weight:600;font-size:15px;padding:13px 28px;border-radius:100px;border:1px solid var(--glass-b);transition:all .3s;" onmouseover="this.style.borderColor='rgba(227,184,113,.25)';this.style.color='#E3B871'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.color='var(--text)'">
+        <a href="./" style="display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--text);font-family:var(--disp);font-weight:600;font-size:15px;padding:13px 28px;border-radius:100px;border:1px solid var(--glass-b);transition:all .3s;" onmouseover="this.style.borderColor='rgba(227,184,113,.25)';this.style.color='#E3B871'" onmouseout="this.style.borderColor='rgba(255,255,255,0.07)';this.style.color='var(--text)'">
           <i class="bi bi-arrow-left"></i> Retour à l'accueil
         </a>
       </div>
@@ -384,11 +384,11 @@
         <b>Royal Impact</b>
       </div>
       <nav class="footer-nav">
-        <a href="index.php">Accueil</a>
-        <a href="ADN.php">Arche de Noé</a>
-        <a href="fairedon.php">Faire un Don</a>
-        <a href="biblio.php">Bibliothèque</a>
-        <a href="semerRI.php">Semer dans RI</a>
+        <a href="./">Accueil</a>
+        <a href="ADN">Arche de Noé</a>
+        <a href="fairedon">Faire un Don</a>
+        <a href="biblio">Bibliothèque</a>
+        <a href="semerRI">Semer dans RI</a>
         <?php require __DIR__ . '/includes/admin-footer-link.php'; ?>
       </nav>
       <p class="footer-copy">© 2024 Royal Impact — Tous droits réservés.</p>

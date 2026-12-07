@@ -504,3 +504,12 @@
 .pagination-gap { padding-inline: 0.25rem; }
 
 .radah-rsvp { max-width: 38rem; }
+
+.radah-rsvp .rsvp-attendance label {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.rsvp-attendance input { accent-color: var(--gold); }

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 function ri_admin_path(string $view): string
 {
-    return $view === 'accueil' ? 'espace-zones.php' : 'espace-zones.php?vue=' . rawurlencode($view);
+    return $view === 'accueil' ? 'espace-zones' : 'espace-zones?vue=' . rawurlencode($view);
 }
 
 function ri_admin_views(bool $hasZone, bool $isAdmin): array
@@ -18,8 +18,8 @@ function ri_admin_views(bool $hasZone, bool $isAdmin): array
     }
     if ($isAdmin) {
         $views['responsables'] = ['Responsables', 'bi-people'];
-        $views['invitations'] = ['Inscriptions RADAH', 'bi-calendar-check'];
     }
+    $views['invitations'] = ['Inscriptions RADAH', 'bi-calendar-check'];
     return $views;
 }
 
@@ -40,7 +40,7 @@ function ri_admin_head(string $title): void
   <link rel="stylesheet" href="css/bootstrap-icons.css">
   <link rel="stylesheet" href="css/royal-impact.css?v=2">
   <link rel="stylesheet" href="css/actualites.css?v=2">
-  <link rel="stylesheet" href="css/administration.css?v=3">
+  <link rel="stylesheet" href="css/administration.css?v=4">
   <script src="js/actualites.js" defer></script>
   <script src="js/administration.js" defer></script>
 </head>

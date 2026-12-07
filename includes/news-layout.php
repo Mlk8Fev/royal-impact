@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-function ri_head(string $title, string $description, string $section = 'news', ?array $post = null, string $canonicalPath = 'actualites.php'): void
+function ri_head(string $title, string $description, string $section = 'news', ?array $post = null, string $canonicalPath = 'actualites'): void
 {
     header('X-Content-Type-Options: nosniff');
     $e = 'ri_escape';
@@ -33,12 +33,12 @@ function ri_head(string $title, string $description, string $section = 'news', ?
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/royal-impact.css?v=2">
-  <link rel="stylesheet" href="css/actualites.css?v=3">
+  <link rel="stylesheet" href="css/actualites.css?v=4">
   <?php if ($section === 'zones' || $section === 'vision'): ?>
   <link rel="stylesheet" href="css/biographies.css?v=3">
   <?php endif ?>
   <link rel="stylesheet" href="css/navigation.css?v=2">
-  <script src="js/navigation.js" defer></script>
+  <script src="js/navigation.js?v=3" defer></script>
   <script src="js/actualites.js" defer></script>
   <?php if ($section === 'vision'): ?>
   <script src="js/leader-carousel.js" defer></script>
@@ -57,11 +57,11 @@ function ri_foot(): void
   </main>
   <footer class="news-footer">
     <div class="container news-footer-inner">
-      <a href="index.php" class="news-brand"><img src="images/1blanc.png" width="38" height="32" alt=""> Royal Impact</a>
+      <a href="./" class="news-brand"><img src="images/1blanc.png" width="38" height="32" alt=""> Royal Impact</a>
       <nav class="news-nav" aria-label="Pied de page">
-        <a href="actualites.php">Actualités</a>
-        <a href="biblio.php">Bibliothèque</a>
-        <a href="ADN.php">Arche de Noé</a>
+        <a href="actualites">Actualités</a>
+        <a href="biblio">Bibliothèque</a>
+        <a href="ADN">Arche de Noé</a>
         <?php require __DIR__ . '/admin-footer-link.php'; ?>
       </nav>
     </div>

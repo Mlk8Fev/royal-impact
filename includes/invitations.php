@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-const RI_INVITATION_PATH = 'inscription-radah.php';
+const RI_INVITATION_PATH = 'inscription-radah';
 
 function ri_rsvp_ready(PDO $db): bool
 {
     try {
-        $db->query('SELECT id FROM event_rsvps LIMIT 0');
+        $db->query('SELECT attendance FROM event_rsvps LIMIT 0');
         return true;
     } catch (PDOException $error) {
-        if ($error->getCode() === '42S02') {
+        if (in_array($error->getCode(), ['42S02', '42S22'], true)) {
             return false;
         }
         throw $error;
@@ -47,11 +47,21 @@ function ri_rsvp_register(PDO $db, int $eventId): void
     $first = ri_rsvp_text('first_name', 80, 'Indique ton prénom (80 caractères maximum).');
     $contact = ri_rsvp_contact(ri_rsvp_text('contact', 150, 'Indique un contact valide.'));
     $residence = ri_rsvp_text('residence', 120, 'Indique ton lieu de résidence (120 caractères maximum).');
+    $attendance = ri_field('attendance');
+    if (!in_array($attendance, ['confirmed', 'tentative'], true)) {
+        throw new DomainException('Choisis si ta présence est confirmée ou encore incertaine.');
+    }
     $key = hash('sha256', mb_strtolower($last) . "\0" . mb_strtolower($first) . "\0" . $contact);
 
     $query = $db->prepare(
-        'INSERT INTO event_rsvps (post_id, last_name, first_name, contact, residence, registration_key, registered_at)
-         VALUES (?, ?, ?, ?, ?, ?, UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE id = id'
+        'INSERT INTO event_rsvps (post_id, last_name, first_name, contact, residence, attendance, registration_key, registered_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())
+         ON DUPLICATE KEY UPDATE attendance = IF(? = ?, ?, attendance)'
     );
-    $query->execute([$eventId, $last, $first, $contact, $residence, $key]);
+    $query->execute([$eventId, $last, $first, $contact, $residence, $attendance, $key, $attendance, 'confirmed', 'confirmed']);
+}
+
+function ri_rsvp_attendance_label(string $status): string
+{
+    return $status === 'confirmed' ? 'Confirmé à 100 %' : 'Hésitant';
 }

@@ -18,7 +18,7 @@ Pour relancer l’aperçu :
 php -d memory_limit=256M -S 127.0.0.1:3457 router.php
 ```
 
-Ouvrir [Actualités](http://127.0.0.1:3457/actualites.php) ou [Espace zones](http://127.0.0.1:3457/espace-zones.php). Les comptes des zones et le superadministrateur locaux sont déjà créés. Les identifiants initiaux sont dans le PDF privé de Téléchargements.
+Ouvrir [Actualités](http://127.0.0.1:3457/actualites) ou [Espace zones](http://127.0.0.1:3457/espace-zones). Les comptes des zones et le superadministrateur locaux sont déjà créés. Les identifiants initiaux sont dans le PDF privé de Téléchargements.
 
 ## Déploiement sur Hostinger Single
 
@@ -48,12 +48,12 @@ Pour exécuter l’import depuis un autre poste ou vers une instance MySQL diff�
 
 Le menu public donne accès à **Zones d’impact** et **Notre leader**. Les biographies, logos et photos du dossier Présentation RI sont intégrés à dix fiches ainsi qu’à la page de Richness Bamba. Le texte éditorial est dans data/biographies.json et les images optimisées dans images/presentations/.
 
-Le [panneau d’administration](http://127.0.0.1:3457/espace-zones.php) s’ouvre par lien direct ou via le bouton Administration en pied de page. En local, sa mention « Base MySQL connectée » confirme que PHP lit la base. Une publication apparaît dans le fil général avec son label de zone et dans les actualités de sa propre fiche. Le fil affiche trois publications par page, de la plus récente à la plus ancienne. Le superadministrateur dispose d’une liste des responsables où il peut créer, consulter, modifier et supprimer un compte. La suppression d’un compte conserve ses publications.
+Le [panneau d’administration](http://127.0.0.1:3457/espace-zones) s’ouvre par lien direct ou via le bouton Administration en pied de page. En local, sa mention « Base MySQL connectée » confirme que PHP lit la base. Une publication apparaît dans le fil général avec son label de zone et dans les actualités de sa propre fiche. Le fil affiche trois publications par page, de la plus récente à la plus ancienne. Le superadministrateur dispose d’une liste des responsables où il peut créer, consulter, modifier et supprimer un compte. La suppression d’un compte conserve ses publications.
 
 Pour ajouter les quatre nouvelles zones dans une base existante, réimporter database/schema.sql. Le schéma et les données initiales peuvent être réimportés sans écraser les fiches existantes.
 
 ## Inscriptions RADAH
 
-Importer [database/invitations.sql](database/invitations.sql) dans la base existante avant de déployer la branche. Pour une installation neuve, l’importer après database/schema.sql. Le bouton de l’article RADAH et de sa carte d’actualité mène à inscription-radah.php.
+Importer [database/invitations.sql](database/invitations.sql), puis [database/invitations-presence.sql](database/invitations-presence.sql) avant de déployer la branche. Pour une installation neuve, importer d’abord database/schema.sql. La seconde migration classe les inscriptions existantes comme confirmées. Le bouton de l’article RADAH et de sa carte d’actualité mène à inscription-radah.
 
-Le superadministrateur retrouve les inscriptions dans **Inscriptions RADAH**. Il peut ouvrir le contact par téléphone ou e-mail, indiquer qu’une personne a été contactée et exporter la liste complète en PDF. Le fichier contient des coordonnées personnelles et doit être conservé par l’équipe en charge du suivi.
+Tous les utilisateurs connectés retrouvent les inscriptions dans **Inscriptions RADAH**. La liste et le PDF indiquent les inscrits confirmés et hésitants, ainsi que leurs totaux. Il peut ouvrir le contact par téléphone ou e-mail, indiquer qu’une personne a été contactée et exporter la liste complète en PDF. Le fichier contient des coordonnées personnelles et doit être conservé par l’équipe en charge du suivi. Les URL propres sont servies par .htaccess sur Hostinger et par router.php en local. Les anciens liens redirigent vers les mêmes pages et conservent leurs paramètres.

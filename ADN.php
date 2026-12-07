@@ -213,7 +213,7 @@ try {
   <link rel="stylesheet" href="css/royal-impact.css?v=2">
   <link rel="stylesheet" href="css/actualites.css">
   <link rel="stylesheet" href="css/navigation.css?v=2">
-  <script src="js/navigation.js" defer></script>
+  <script src="js/navigation.js?v=3" defer></script>
 </head>
 <body>
 
@@ -247,7 +247,7 @@ try {
       </div>
       <?php endif ?>
       <div class="hero-actions">
-        <a href="fairedon.php" class="btn-g"><i class="bi bi-heart-fill"></i> Faire un Don</a>
+        <a href="fairedon" class="btn-g"><i class="bi bi-heart-fill"></i> Faire un Don</a>
         <a href="#contexte" class="btn-o">En savoir plus <i class="bi bi-arrow-down"></i></a>
       </div>
     </div>
@@ -351,8 +351,8 @@ try {
       <h2>Rejoins le mouvement <span class="gold">d'amour concret</span></h2>
       <p>Chaque sème que tu fais permet de changer une vie. Ensemble, montrons que la main de Dieu n'est pas trop courte.</p>
       <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
-        <a href="fairedon.php" class="btn-g"><i class="bi bi-heart-fill"></i> Faire un Don</a>
-        <a href="semerRI.php" class="btn-o"><i class="bi bi-coin"></i> Semer dans Royal Impact</a>
+        <a href="fairedon" class="btn-g"><i class="bi bi-heart-fill"></i> Faire un Don</a>
+        <a href="semerRI" class="btn-o"><i class="bi bi-coin"></i> Semer dans Royal Impact</a>
       </div>
     </div>
 
@@ -368,11 +368,11 @@ try {
         <b>Royal Impact</b>
       </div>
       <nav class="footer-nav">
-        <a href="index.php">Accueil</a>
-        <a href="index.php#projects">Projets</a>
-        <a href="ADN.php">Arche de Noé</a>
-        <a href="fairedon.php">Faire un Don</a>
-        <a href="biblio.php">Bibliothèque</a>
+        <a href="./">Accueil</a>
+        <a href="./#projects">Projets</a>
+        <a href="ADN">Arche de Noé</a>
+        <a href="fairedon">Faire un Don</a>
+        <a href="biblio">Bibliothèque</a>
         <?php require __DIR__ . '/includes/admin-footer-link.php'; ?>
       </nav>
       <p class="footer-copy">© 2024 Royal Impact — Tous droits réservés.</p>

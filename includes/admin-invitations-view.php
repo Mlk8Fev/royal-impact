@@ -6,12 +6,18 @@ $path = ri_admin_path('invitations');
 <header class="admin-view-heading admin-heading-with-action">
   <div>
     <h1>Inscriptions RADAH</h1>
-    <?php if ($rsvpReady): ?><p><?= $rsvpTotal ?> inscription<?= $rsvpTotal === 1 ? '' : 's' ?></p><?php endif ?>
-  </div>
+    </div>
   <?php if ($rsvpReady): ?>
   <a class="news-button" href="<?= $e($path . '&export=pdf') ?>">Exporter en PDF</a>
   <?php endif ?>
 </header>
+<?php if ($rsvpReady): ?>
+<dl class="rsvp-stats">
+  <div><dt>Inscriptions</dt><dd><?= $rsvpTotal ?></dd></div>
+  <div><dt>Confirmées à 100 %</dt><dd><?= (int) $rsvpStats['confirmed'] ?></dd></div>
+  <div><dt>Hésitantes</dt><dd><?= (int) $rsvpStats['tentative'] ?></dd></div>
+</dl>
+<?php endif ?>
 <?php if (!$rsvpReady): ?>
 <p class="news-alert">Le suivi des inscriptions sera disponible après l’installation de la table MySQL des invitations.</p>
 <?php elseif (!$registrations): ?>
@@ -23,6 +29,7 @@ $path = ri_admin_path('invitations');
     <li>
       <div>
         <strong><?= $e($row['first_name'] . ' ' . $row['last_name']) ?></strong>
+        <span class="rsvp-badge rsvp-badge-<?= $e($row['attendance']) ?>"><?= $e(ri_rsvp_attendance_label($row['attendance'])) ?></span>
         <p><?= $e($row['residence']) ?> · <?= $e(ri_date($row['registered_at'])) ?></p>
         <?php $contactUrl = str_contains($row['contact'], '@')
             ? 'mailto:' . str_replace('%40', '@', rawurlencode($row['contact']))

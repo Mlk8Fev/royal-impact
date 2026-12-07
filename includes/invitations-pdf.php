@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-function ri_download_rsvp_pdf(PDOStatement $registrations, int $total): never
+function ri_download_rsvp_pdf(PDOStatement $registrations, array $statistics): never
 {
     $library = __DIR__ . '/vendor/tfpdf/';
     // Lire directement les fontes et désactiver le cache d’écriture de tFPDF.
@@ -11,7 +11,7 @@ function ri_download_rsvp_pdf(PDOStatement $registrations, int $total): never
     require_once $library . 'tfpdf.php';
 
     $pdf = new class extends tFPDF {
-        public int $registrationCount;
+        public array $statistics;
 
         public function Header()
         {
@@ -22,7 +22,8 @@ function ri_download_rsvp_pdf(PDOStatement $registrations, int $total): never
             $this->SetFont('DejaVu', 'B', 17);
             $this->Cell(182, 9, 'Royal Impact · Inscriptions RADAH', 0, 1);
             $this->SetFont('DejaVu', '', 10);
-            $this->Cell(182, 8, $this->registrationCount . ' inscription(s) · Document confidentiel', 0, 1);
+            $this->Cell(182, 8, array_sum($this->statistics) . ' inscription(s) · ' . $this->statistics['confirmed'] . ' confirmée(s) · '
+                         . $this->statistics['tentative'] . ' hésitante(s) · Confidentiel', 0, 1);
             $this->SetY(47);
         }
 
@@ -35,7 +36,7 @@ function ri_download_rsvp_pdf(PDOStatement $registrations, int $total): never
         }
     };
 
-    $pdf->registrationCount = $total;
+    $pdf->statistics = $statistics;
     $pdf->SetTitle('Inscriptions RADAH - Royal Impact');
     $pdf->SetAuthor('Royal Impact');
     $pdf->SetMargins(14, 12, 14);
@@ -45,7 +46,7 @@ function ri_download_rsvp_pdf(PDOStatement $registrations, int $total): never
     $pdf->AddFont('DejaVu', 'B', 'DejaVuSans-Bold.ttf', true);
     $pdf->AddPage();
 
-    if (!$total) {
+    if (!array_sum($statistics)) {
         $pdf->SetFont('DejaVu', '', 11);
         $pdf->Cell(182, 9, 'Aucune inscription pour le moment.');
     }
@@ -62,7 +63,7 @@ function ri_download_rsvp_pdf(PDOStatement $registrations, int $total): never
         $pdf->MultiCell(182, 5, 'Résidence  ' . $row['residence']);
         $pdf->SetTextColor(80, 96, 121);
         $status = $row['contacted_at'] ? 'Contacté' : 'À contacter';
-        $pdf->Cell(182, 6, ri_date($row['registered_at']) . ' · ' . $status, 'B', 1);
+        $pdf->Cell(182, 6, ri_date($row['registered_at']) . ' · ' . ri_rsvp_attendance_label($row['attendance']) . ' · ' . $status, 'B', 1);
         $pdf->Ln(3);
     }
 
