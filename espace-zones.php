@@ -129,8 +129,9 @@ if ($view === 'invitations') {
         $rsvpLimit = 10;
         $rsvpLastPage = max(1, (int) ceil($rsvpTotal / $rsvpLimit));
         $rsvpPage = ri_page_number($rsvpLastPage);
-        $sql = 'SELECT id, first_name, last_name, contact, residence, attendance, registered_at, contacted_at
-                FROM event_rsvps WHERE post_id = ? ORDER BY id DESC';
+        $transportColumn = ri_rsvp_transport_ready($db) ? 'transport_option' : 'NULL AS transport_option';
+        $sql = 'SELECT id, first_name, last_name, contact, residence, attendance, registered_at, contacted_at, '
+               . $transportColumn . ' FROM event_rsvps WHERE post_id = ? ORDER BY id DESC';
         $query = $db->prepare($exportRsvp ? $sql : $sql . ' LIMIT ? OFFSET ?');
         $query->bindValue(1, (int) $event['id'], PDO::PARAM_INT);
         if (!$exportRsvp) {

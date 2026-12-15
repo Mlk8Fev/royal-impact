@@ -57,3 +57,7 @@ Pour ajouter les quatre nouvelles zones dans une base existante, réimporter dat
 Importer [database/invitations.sql](database/invitations.sql), puis [database/invitations-presence.sql](database/invitations-presence.sql) avant de déployer la branche. Pour une installation neuve, importer d’abord database/schema.sql. La seconde migration classe les inscriptions existantes comme confirmées. Le bouton de l’article RADAH et de sa carte d’actualité mène à inscription-radah.
 
 Tous les utilisateurs connectés retrouvent les inscriptions dans **Inscriptions RADAH**. La liste et le PDF indiquent les inscrits confirmés et hésitants, ainsi que leurs totaux. Il peut ouvrir le contact par téléphone ou e-mail, indiquer qu’une personne a été contactée et exporter la liste complète en PDF. Le fichier contient des coordonnées personnelles et doit être conservé par l’équipe en charge du suivi. Les URL propres sont servies par .htaccess sur Hostinger et par router.php en local. Les anciens liens redirigent vers les mêmes pages et conservent leurs paramètres.
+
+Importer [database/invitations-transport.sql](database/invitations-transport.sql) pour activer la réservation du transport RADAH. Le panneau et l’export PDF affichent le trajet et son tarif. Les inscrits antérieurs peuvent remplir le formulaire avec le même nom, prénom et contact pour ajouter leur choix.
+
+Pour afficher l’affiche du transport à côté du formulaire, ajouter le fichier images/actualites/radah-transport.jpg. Les tarifs restent lisibles dans la section « Tarifs du transport ».

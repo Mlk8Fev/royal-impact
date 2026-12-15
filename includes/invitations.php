@@ -2,6 +2,32 @@
 declare(strict_types=1);
 
 const RI_INVITATION_PATH = 'inscription-radah';
+const RI_RADAH_TRANSPORT = [
+    'feh-kesse' => ['Feh Kessé', 'Aller-retour', 2500],
+    'palmeraie' => ['Palmeraie, après barrage', 'Aller-retour', 2000],
+    'cocody' => ['Cocody, à la vie', 'Aller-retour', 2000],
+    'koumassi' => ['Koumassi Camp Commando', 'Aller-retour', 1500],
+    'retour-simple' => ['Toutes destinations', 'Retour simple', 1500],
+];
+
+function ri_rsvp_transport_ready(PDO $db): bool
+{
+    try {
+        $db->query('SELECT transport_option FROM event_rsvps LIMIT 0');
+        return true;
+    } catch (PDOException $error) {
+        if (in_array($error->getCode(), ['42S02', '42S22'], true)) {
+            return false;
+        }
+        throw $error;
+    }
+}
+
+function ri_rsvp_transport_label(string $key): string
+{
+    [$departure, $trip, $amount] = RI_RADAH_TRANSPORT[$key];
+    return $departure . ' · ' . $trip . ' · ' . number_format($amount, 0, ',', ' ') . ' FCFA';
+}
 
 function ri_rsvp_ready(PDO $db): bool
 {
@@ -41,7 +67,7 @@ function ri_rsvp_text(string $field, int $limit, string $error): string
     return $value;
 }
 
-function ri_rsvp_register(PDO $db, int $eventId): void
+function ri_rsvp_register(PDO $db, int $eventId, bool $transportReady): void
 {
     $last = ri_rsvp_text('last_name', 80, 'Indique ton nom (80 caractères maximum).');
     $first = ri_rsvp_text('first_name', 80, 'Indique ton prénom (80 caractères maximum).');
@@ -53,12 +79,34 @@ function ri_rsvp_register(PDO $db, int $eventId): void
     }
     $key = hash('sha256', mb_strtolower($last) . "\0" . mb_strtolower($first) . "\0" . $contact);
 
+    $parameters = [$eventId, $last, $first, $contact, $residence, $attendance, $key];
+    $updateParameters = [$attendance, 'confirmed', 'confirmed'];
+    $transportColumn = $transportValue = $transportUpdate = '';
+    if ($transportReady) {
+        $choice = ri_field('transport');
+        if (!in_array($choice, ['yes', 'no'], true)) {
+            throw new DomainException('Indique si tu souhaites réserver le transport.');
+        }
+        $option = $choice === 'yes' ? ri_field('transport_option') : 'none';
+        if ($choice === 'yes' && !isset(RI_RADAH_TRANSPORT[$option])) {
+            throw new DomainException('Choisis ton point de départ ou le retour simple.');
+        }
+        $transportColumn = ', transport_option';
+        $transportValue = ', ?';
+        // Un nouveau trajet payant doit revenir dans le suivi, même si l’inscrit a déjà été contacté.
+        $transportUpdate = ', contacted_at = IF(transport_option IS NULL AND ? <> ?, NULL, contacted_at),'
+                           . ' transport_option = COALESCE(transport_option, ?)';
+        $parameters[] = $option;
+        array_push($updateParameters, $option, 'none', $option);
+    }
+
     $query = $db->prepare(
-        'INSERT INTO event_rsvps (post_id, last_name, first_name, contact, residence, attendance, registration_key, registered_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP())
-         ON DUPLICATE KEY UPDATE attendance = IF(? = ?, ?, attendance)'
+        'INSERT INTO event_rsvps (post_id, last_name, first_name, contact, residence, attendance, registration_key, registered_at'
+        . $transportColumn . ')
+         VALUES (?, ?, ?, ?, ?, ?, ?, UTC_TIMESTAMP()' . $transportValue . ')
+         ON DUPLICATE KEY UPDATE attendance = IF(? = ?, ?, attendance)' . $transportUpdate
     );
-    $query->execute([$eventId, $last, $first, $contact, $residence, $attendance, $key, $attendance, 'confirmed', 'confirmed']);
+    $query->execute([...$parameters, ...$updateParameters]);
 }
 
 function ri_rsvp_attendance_label(string $status): string

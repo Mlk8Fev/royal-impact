@@ -33,6 +33,11 @@ $path = ri_admin_path('invitations');
             ? 'mailto:' . str_replace('%40', '@', rawurlencode($row['contact']))
             : 'tel:' . $row['contact']; ?>
         <a href="<?= $e($contactUrl) ?>"><?= $e($row['contact']) ?></a>
+        <?php if ($row['transport_option'] === 'none'): ?>
+        <p>Sans transport</p>
+        <?php elseif (isset(RI_RADAH_TRANSPORT[$row['transport_option'] ?? ''])): ?>
+        <p>Transport : <?= $e(ri_rsvp_transport_label($row['transport_option'])) ?></p>
+        <?php endif ?>
       </div>
       <form class="admin-rsvp-contact" method="post" action="<?= $e($path . '&page=' . $rsvpPage) ?>">
         <input type="hidden" name="csrf" value="<?= $csrf ?>">

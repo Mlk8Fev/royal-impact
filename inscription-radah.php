@@ -8,6 +8,8 @@ ri_session();
 $db = ri_db();
 $event = ri_find_post($db, RI_SEED_SLUG);
 $ready = $event && ri_rsvp_ready($db);
+$transportReady = $ready && ri_rsvp_transport_ready($db);
+$transportPoster = 'images/actualites/radah-transport.jpg';
 $error = '';
 if (!$ready) {
     http_response_code(503);
@@ -15,7 +17,7 @@ if (!$ready) {
     try {
         ri_check_csrf();
         if (ri_field('website') === '') {
-            ri_rsvp_register($db, (int) $event['id']);
+            ri_rsvp_register($db, (int) $event['id'], $transportReady);
         }
         $_SESSION['radah_registered'] = true;
         header('Location: ' . RI_INVITATION_PATH, true, 303);
@@ -40,6 +42,26 @@ ri_head('Inscription à RADAH', 'Confirme ta présence à RADAH, quatrième édi
       <h1><?= $registered ? 'Inscription enregistrée' : 'S’inscrire à RADAH' ?></h1>
       <?php if ($event): ?>
       <?php ri_event_facts($event); ?>
+      <?php if ($transportReady): ?>
+      <section class="radah-transport-rates" aria-labelledby="radah-transport-title">
+        <h2 id="radah-transport-title">Tarifs du transport</h2>
+        <dl>
+          <?php foreach (RI_RADAH_TRANSPORT as [$departure, $trip, $amount]): ?>
+          <div>
+            <dt><?= $e($trip === 'Retour simple' ? $trip : $departure) ?>
+              <small><?= $e($trip === 'Retour simple' ? $departure : $trip) ?></small>
+            </dt>
+            <dd><?= $e(number_format($amount, 0, ',', ' ')) ?> FCFA</dd>
+          </div>
+          <?php endforeach ?>
+        </dl>
+        <?php if (is_file(__DIR__ . '/' . $transportPoster)): ?>
+        <a class="radah-transport-poster" href="<?= $e($transportPoster) ?>">
+          <img src="<?= $e($transportPoster) ?>" alt="Affiche du transport RADAH" loading="lazy">
+        </a>
+        <?php endif ?>
+      </section>
+      <?php endif ?>
       <img class="radah-event-poster" src="<?= $e(ri_photo_path($event)) ?>" width="1024" height="1280"
            alt="Affiche officielle de RADAH, quatrième édition, Lumière des nations" decoding="async">
       <?php endif ?>
@@ -81,6 +103,34 @@ ri_head('Inscription à RADAH', 'Confirme ta présence à RADAH, quatrième édi
             <span>Je m’inscris sans confirmer à 100 %</span>
           </label>
         </fieldset>
+        <?php if ($transportReady): ?>
+        <fieldset class="rsvp-transport">
+          <legend>Souhaites-tu réserver un transport payant ?</legend>
+          <div class="rsvp-attendance rsvp-transport-choices">
+            <label>
+              <input type="radio" name="transport" value="yes" required <?= ri_field('transport') === 'yes' ? 'checked' : '' ?>>
+              <span>Oui</span>
+            </label>
+            <label>
+              <input type="radio" name="transport" value="no" required <?= ri_field('transport') === 'no' ? 'checked' : '' ?>>
+              <span>Non</span>
+            </label>
+          </div>
+          <div class="rsvp-transport-route">
+            <label>Ton point de départ ou type de trajet
+              <select name="transport_option">
+                <option value="">Choisis une option</option>
+                <?php foreach (array_keys(RI_RADAH_TRANSPORT) as $key): ?>
+                <option value="<?= $e($key) ?>" <?= ri_field('transport_option') === $key ? 'selected' : '' ?>>
+                  <?= $e(ri_rsvp_transport_label($key)) ?>
+                </option>
+                <?php endforeach ?>
+              </select>
+            </label>
+          </div>
+          <p class="rsvp-transport-note">Si tu réserves un trajet, un administrateur te contactera pour le paiement après ton inscription.</p>
+        </fieldset>
+        <?php endif ?>
         <button class="news-button" type="submit">Enregistrer mon choix</button>
         <p class="news-summary">Royal Impact utilise ces informations pour organiser RADAH et te recontacter au sujet de l’événement.</p>
       </form>

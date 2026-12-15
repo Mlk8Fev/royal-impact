@@ -52,7 +52,7 @@ function ri_download_rsvp_pdf(PDOStatement $registrations, array $statistics): n
     }
 
     while ($row = $registrations->fetch()) {
-        if ($pdf->GetY() > 210) {
+        if ($pdf->GetY() > 200) {
             $pdf->AddPage();
         }
         $pdf->SetTextColor(16, 27, 54);
@@ -61,6 +61,11 @@ function ri_download_rsvp_pdf(PDOStatement $registrations, array $statistics): n
         $pdf->SetFont('DejaVu', '', 10);
         $pdf->MultiCell(182, 5, 'Contact  ' . $row['contact']);
         $pdf->MultiCell(182, 5, 'Résidence  ' . $row['residence']);
+        if ($row['transport_option'] === 'none') {
+            $pdf->MultiCell(182, 5, 'Sans transport');
+        } elseif (isset(RI_RADAH_TRANSPORT[$row['transport_option'] ?? ''])) {
+            $pdf->MultiCell(182, 5, 'Transport  ' . ri_rsvp_transport_label($row['transport_option']));
+        }
         $pdf->SetTextColor(80, 96, 121);
         $status = $row['contacted_at'] ? 'Contacté' : 'À contacter';
         $pdf->Cell(182, 6, ri_date($row['registered_at']) . ' · ' . ri_rsvp_attendance_label($row['attendance']) . ' · ' . $status, 'B', 1);
