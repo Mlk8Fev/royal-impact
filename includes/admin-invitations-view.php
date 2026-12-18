@@ -18,6 +18,17 @@ $path = ri_admin_path('invitations');
        <?= $trip === $rsvpTrip ? 'aria-current="true"' : '' ?>><?= $e($label) ?></a>
     <?php endforeach ?>
   </nav>
+  <div class="rsvp-trip-exports">
+    <h2 id="rsvp-export-label">Fiches de transport (PDF)</h2>
+    <div class="rsvp-trip-filters" role="group" aria-labelledby="rsvp-export-label">
+      <?php foreach (['transport', ...RI_RADAH_PAID_TRIPS] as $trip): ?>
+      <a href="<?= $e($path . '&trajet=' . rawurlencode($trip) . '&export=pdf') ?>">
+        <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>
+        <?= $e($trip === 'transport' ? 'Fiche complète' : RI_RADAH_TRIP_FILTERS[$trip]) ?>
+      </a>
+      <?php endforeach ?>
+    </div>
+  </div>
 </div>
 <dl class="rsvp-stats">
   <div><dt>Inscriptions</dt><dd><?= $rsvpTotal ?></dd></div>

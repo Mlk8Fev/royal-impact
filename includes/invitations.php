@@ -3,8 +3,10 @@ declare(strict_types=1);
 
 const RI_INVITATION_PATH = 'inscription-radah';
 const RI_RADAH_TRANSPORT_OPEN = false;
+const RI_RADAH_PAID_TRIPS = ['aller-retour', 'aller-simple', 'retour-simple'];
 const RI_RADAH_TRIP_FILTERS = [
     'all' => 'Tous les participants',
+    'transport' => 'Tous les trajets réservés',
     'aller-simple' => 'Aller simple',
     'aller-retour' => 'Aller-retour',
     'retour-simple' => 'Retour simple',

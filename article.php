@@ -50,6 +50,7 @@ ri_head($post['title'], $post['summary'], 'news', $post);
         <?php endforeach ?>
       </div>
       <?php if ($post['slug'] === RI_SEED_SLUG): ?>
+      <?php ri_radah_transport_notice(); ?>
       <div class="news-article-actions">
         <a class="news-button" href="<?= RI_INVITATION_PATH ?>">Confirmer ma présence</a>
       </div>

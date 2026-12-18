@@ -67,6 +67,7 @@ ri_head('Inscription à RADAH', 'Confirme ta présence à RADAH, quatrième édi
       <?php endif ?>
     </header>
     <div class="radah-registration-panel">
+      <?php ri_radah_transport_notice(); ?>
       <?php if (!$ready): ?>
       <p class="news-alert" role="status">Les inscriptions sont momentanément indisponibles. Réessaie plus tard.</p>
       <?php elseif ($registered): ?>

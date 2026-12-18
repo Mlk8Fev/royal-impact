@@ -104,6 +104,15 @@ function ri_event_facts(array $post): void
     <?php
 }
 
+function ri_radah_transport_notice(): void
+{
+    if (!RI_RADAH_TRANSPORT_OPEN) {
+        ?>
+        <p class="news-alert"><strong>Les inscriptions au car sont fermées.</strong> Tu peux toujours t’inscrire à RADAH.</p>
+        <?php
+    }
+}
+
 function ri_post_card(array $post, bool $showZone = true, bool $preview = false): void
 {
     $e = 'ri_escape';
@@ -131,6 +140,7 @@ function ri_post_card(array $post, bool $showZone = true, bool $preview = false)
         </p>
         <?php endif ?>
         <?php if ($preview): ?>
+        <?php if ($post['slug'] === RI_SEED_SLUG) { ri_radah_transport_notice(); } ?>
         <div class="news-article-actions">
           <a class="news-button news-button-secondary" href="<?= $e($href) ?>"><?= $event ? 'Voir l’événement' : 'Lire l’article' ?></a>
           <?php if ($post['slug'] === RI_SEED_SLUG): ?>

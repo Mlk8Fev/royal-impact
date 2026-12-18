@@ -131,6 +131,7 @@ if ($view === 'invitations') {
         $where = ' WHERE post_id = ?';
         $parameters = [(int) $event['id']];
         $tripOptions = match ($rsvpTrip) {
+            'transport' => ['aller-simple', ...array_keys(RI_RADAH_TRANSPORT)],
             'aller-simple', 'retour-simple' => [$rsvpTrip],
             'aller-retour' => array_keys(array_filter(
                 RI_RADAH_TRANSPORT,
@@ -152,8 +153,11 @@ if ($view === 'invitations') {
         $rsvpLimit = 10;
         $rsvpLastPage = max(1, (int) ceil($rsvpTotal / $rsvpLimit));
         $rsvpPage = ri_page_number($rsvpLastPage);
+        $order = $exportRsvp && $rsvpTrip === 'transport'
+            ? " ORDER BY CASE $transportColumn WHEN 'aller-simple' THEN 2 WHEN 'retour-simple' THEN 3 ELSE 1 END, id DESC"
+            : ' ORDER BY id DESC';
         $sql = 'SELECT id, first_name, last_name, contact, residence, attendance, registered_at, contacted_at, '
-               . $transportColumn . ' AS transport_option FROM event_rsvps' . $where . ' ORDER BY id DESC';
+               . $transportColumn . ' AS transport_option FROM event_rsvps' . $where . $order;
         $query = $db->prepare($exportRsvp ? $sql : $sql . ' LIMIT ? OFFSET ?');
         foreach ($parameters as $index => $parameter) {
             $query->bindValue($index + 1, $parameter, is_int($parameter) ? PDO::PARAM_INT : PDO::PARAM_STR);
