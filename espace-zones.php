@@ -29,6 +29,11 @@ $actionViews = [
     'rsvp-contacted' => 'invitations',
 ];
 $accountId = (int) (filter_input(INPUT_GET, 'compte', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 0);
+$rsvpTrip = $_GET['trajet'] ?? 'all';
+if (!is_string($rsvpTrip) || !isset(RI_RADAH_TRIP_FILTERS[$rsvpTrip])) {
+    $rsvpTrip = 'all';
+}
+$rsvpPath = ri_admin_path('invitations') . ($rsvpTrip === 'all' ? '' : '&trajet=' . rawurlencode($rsvpTrip));
 $error = '';
 $action = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -88,7 +93,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $destination = $action === 'publish' ? 'publications' : ($actionViews[$action] ?? 'accueil');
         $location = ri_admin_path($destination);
         if ($action === 'rsvp-contacted') {
-            $location .= '&page=' . max(1, (int) filter_input(INPUT_GET, 'page', FILTER_VALIDATE_INT)) . '#liste-inscrits';
+            $location = $rsvpPath . '&page=' . max(1, (int) filter_input(INPUT_GET, 'page', FILTER_VALIDATE_INT)) . '#liste-inscrits';
         }
         header('Location: ' . $location, true, 303);
         exit;
@@ -122,26 +127,45 @@ if ($view === 'invitations') {
     $event = ri_find_post($db, RI_SEED_SLUG);
     $rsvpReady = $event && ri_rsvp_ready($db);
     if ($rsvpReady) {
-        $count = $db->prepare('SELECT attendance, COUNT(*) AS total FROM event_rsvps WHERE post_id = ? GROUP BY attendance');
-        $count->execute([$event['id']]);
+        $transportColumn = ri_rsvp_transport_ready($db) ? 'transport_option' : 'NULL';
+        $where = ' WHERE post_id = ?';
+        $parameters = [(int) $event['id']];
+        $tripOptions = match ($rsvpTrip) {
+            'aller-simple', 'retour-simple' => [$rsvpTrip],
+            'aller-retour' => array_keys(array_filter(
+                RI_RADAH_TRANSPORT,
+                static fn (array $option): bool => $option[1] === 'Aller-retour'
+            )),
+            default => [],
+        };
+        if ($tripOptions) {
+            $where .= ' AND ' . $transportColumn . ' IN (' . implode(', ', array_fill(0, count($tripOptions), '?')) . ')';
+            array_push($parameters, ...$tripOptions);
+        } elseif ($rsvpTrip === 'sans-transport') {
+            $where .= " AND ($transportColumn IS NULL OR $transportColumn = 'none')";
+        }
+
+        $count = $db->prepare('SELECT attendance, COUNT(*) AS total FROM event_rsvps' . $where . ' GROUP BY attendance');
+        $count->execute($parameters);
         $rsvpStats = array_replace(['confirmed' => 0, 'tentative' => 0], $count->fetchAll(PDO::FETCH_KEY_PAIR));
         $rsvpTotal = array_sum($rsvpStats);
         $rsvpLimit = 10;
         $rsvpLastPage = max(1, (int) ceil($rsvpTotal / $rsvpLimit));
         $rsvpPage = ri_page_number($rsvpLastPage);
-        $transportColumn = ri_rsvp_transport_ready($db) ? 'transport_option' : 'NULL AS transport_option';
         $sql = 'SELECT id, first_name, last_name, contact, residence, attendance, registered_at, contacted_at, '
-               . $transportColumn . ' FROM event_rsvps WHERE post_id = ? ORDER BY id DESC';
+               . $transportColumn . ' AS transport_option FROM event_rsvps' . $where . ' ORDER BY id DESC';
         $query = $db->prepare($exportRsvp ? $sql : $sql . ' LIMIT ? OFFSET ?');
-        $query->bindValue(1, (int) $event['id'], PDO::PARAM_INT);
+        foreach ($parameters as $index => $parameter) {
+            $query->bindValue($index + 1, $parameter, is_int($parameter) ? PDO::PARAM_INT : PDO::PARAM_STR);
+        }
         if (!$exportRsvp) {
-            $query->bindValue(2, $rsvpLimit, PDO::PARAM_INT);
-            $query->bindValue(3, ($rsvpPage - 1) * $rsvpLimit, PDO::PARAM_INT);
+            $query->bindValue(count($parameters) + 1, $rsvpLimit, PDO::PARAM_INT);
+            $query->bindValue(count($parameters) + 2, ($rsvpPage - 1) * $rsvpLimit, PDO::PARAM_INT);
         }
         $query->execute();
         if ($exportRsvp) {
             require __DIR__ . '/includes/invitations-pdf.php';
-            ri_download_rsvp_pdf($query, $rsvpStats);
+            ri_download_rsvp_pdf($query, $rsvpStats, $rsvpTrip);
         }
         $registrations = $query->fetchAll();
     } elseif ($exportRsvp) {

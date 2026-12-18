@@ -8,7 +8,7 @@ ri_session();
 $db = ri_db();
 $event = ri_find_post($db, RI_SEED_SLUG);
 $ready = $event && ri_rsvp_ready($db);
-$transportReady = $ready && ri_rsvp_transport_ready($db);
+$transportReady = RI_RADAH_TRANSPORT_OPEN && $ready && ri_rsvp_transport_ready($db);
 $transportPoster = 'images/actualites/radah-transport.jpg';
 $error = '';
 if (!$ready) {

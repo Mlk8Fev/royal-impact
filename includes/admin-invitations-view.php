@@ -6,10 +6,19 @@ $path = ri_admin_path('invitations');
 <header class="admin-view-heading admin-heading-with-action">
   <h1>Inscriptions RADAH</h1>
   <?php if ($rsvpReady): ?>
-  <a class="news-button" href="<?= $e($path . '&export=pdf') ?>">Exporter en PDF</a>
+  <a class="news-button" href="<?= $e($rsvpPath . '&export=pdf') ?>">Exporter <?= $rsvpTrip === 'all' ? 'en PDF' : 'la sélection en PDF' ?></a>
   <?php endif ?>
 </header>
 <?php if ($rsvpReady): ?>
+<div class="rsvp-filter-bar">
+  <h2 id="rsvp-trip-label">Filtrer par trajet</h2>
+  <nav class="rsvp-trip-filters" aria-labelledby="rsvp-trip-label">
+    <?php foreach (RI_RADAH_TRIP_FILTERS as $trip => $label): ?>
+    <a href="<?= $e($path . ($trip === 'all' ? '' : '&trajet=' . rawurlencode($trip))) ?>"
+       <?= $trip === $rsvpTrip ? 'aria-current="true"' : '' ?>><?= $e($label) ?></a>
+    <?php endforeach ?>
+  </nav>
+</div>
 <dl class="rsvp-stats">
   <div><dt>Inscriptions</dt><dd><?= $rsvpTotal ?></dd></div>
   <div><dt>Confirmées à 100 %</dt><dd><?= (int) $rsvpStats['confirmed'] ?></dd></div>
@@ -19,7 +28,7 @@ $path = ri_admin_path('invitations');
 <?php if (!$rsvpReady): ?>
 <p class="news-alert">Le suivi des inscriptions sera disponible après l’installation de la table MySQL des invitations.</p>
 <?php elseif (!$registrations): ?>
-<p class="admin-card">Aucune inscription pour le moment.</p>
+<p class="admin-card" id="liste-inscrits"><?= $rsvpTrip === 'all' ? 'Aucune inscription pour le moment.' : 'Aucun participant pour ce type de trajet.' ?></p>
 <?php else: ?>
 <section class="admin-card" id="liste-inscrits" aria-label="Liste des inscriptions">
   <ul class="admin-account-list">
@@ -33,13 +42,9 @@ $path = ri_admin_path('invitations');
             ? 'mailto:' . str_replace('%40', '@', rawurlencode($row['contact']))
             : 'tel:' . $row['contact']; ?>
         <a href="<?= $e($contactUrl) ?>"><?= $e($row['contact']) ?></a>
-        <?php if ($row['transport_option'] === 'none'): ?>
-        <p>Sans transport</p>
-        <?php elseif (isset(RI_RADAH_TRANSPORT[$row['transport_option'] ?? ''])): ?>
         <p>Transport : <?= $e(ri_rsvp_transport_label($row['transport_option'])) ?></p>
-        <?php endif ?>
       </div>
-      <form class="admin-rsvp-contact" method="post" action="<?= $e($path . '&page=' . $rsvpPage) ?>">
+      <form class="admin-rsvp-contact" method="post" action="<?= $e($rsvpPath . '&page=' . $rsvpPage) ?>">
         <input type="hidden" name="csrf" value="<?= $csrf ?>">
         <input type="hidden" name="action" value="rsvp-contacted">
         <input type="hidden" name="registration" value="<?= (int) $row['id'] ?>">
@@ -56,7 +61,7 @@ $path = ri_admin_path('invitations');
     <?php ri_pagination(
         $rsvpPage,
         $rsvpLastPage,
-        static fn (int $number): string => $path . '&page=' . $number . '#liste-inscrits',
+        static fn (int $number): string => $rsvpPath . '&page=' . $number . '#liste-inscrits',
         'Pagination des inscriptions'
     ); ?>
   </footer>

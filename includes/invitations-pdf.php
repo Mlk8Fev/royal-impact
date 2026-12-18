@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-function ri_download_rsvp_pdf(PDOStatement $registrations, array $statistics): never
+function ri_download_rsvp_pdf(PDOStatement $registrations, array $statistics, string $trip = 'all'): never
 {
     $library = __DIR__ . '/vendor/tfpdf/';
     // Lire directement les fontes et désactiver le cache d’écriture de tFPDF.
@@ -12,11 +12,12 @@ function ri_download_rsvp_pdf(PDOStatement $registrations, array $statistics): n
 
     $pdf = new class extends tFPDF {
         public array $statistics;
+        public string $tripLabel = '';
 
         public function Header()
         {
             $this->SetFillColor(16, 27, 54);
-            $this->Rect(0, 0, 210, 38, 'F');
+            $this->Rect(0, 0, 210, $this->tripLabel === '' ? 38 : 45, 'F');
             $this->SetXY(14, 9);
             $this->SetTextColor(255, 255, 255);
             $this->SetFont('DejaVu', 'B', 17);
@@ -24,7 +25,10 @@ function ri_download_rsvp_pdf(PDOStatement $registrations, array $statistics): n
             $this->SetFont('DejaVu', '', 10);
             $this->Cell(182, 8, array_sum($this->statistics) . ' inscription(s) · ' . $this->statistics['confirmed'] . ' confirmée(s) · '
                          . $this->statistics['tentative'] . ' hésitante(s) · Confidentiel', 0, 1);
-            $this->SetY(47);
+            if ($this->tripLabel !== '') {
+                $this->Cell(182, 7, 'Transport · ' . $this->tripLabel, 0, 1);
+            }
+            $this->SetY($this->tripLabel === '' ? 47 : 54);
         }
 
         public function Footer()
@@ -37,6 +41,7 @@ function ri_download_rsvp_pdf(PDOStatement $registrations, array $statistics): n
     };
 
     $pdf->statistics = $statistics;
+    $pdf->tripLabel = $trip === 'all' ? '' : RI_RADAH_TRIP_FILTERS[$trip];
     $pdf->SetTitle('Inscriptions RADAH - Royal Impact');
     $pdf->SetAuthor('Royal Impact');
     $pdf->SetMargins(14, 12, 14);
@@ -48,7 +53,7 @@ function ri_download_rsvp_pdf(PDOStatement $registrations, array $statistics): n
 
     if (!array_sum($statistics)) {
         $pdf->SetFont('DejaVu', '', 11);
-        $pdf->Cell(182, 9, 'Aucune inscription pour le moment.');
+        $pdf->Cell(182, 9, $trip === 'all' ? 'Aucune inscription pour le moment.' : 'Aucun participant pour ce type de trajet.');
     }
 
     while ($row = $registrations->fetch()) {
@@ -61,11 +66,7 @@ function ri_download_rsvp_pdf(PDOStatement $registrations, array $statistics): n
         $pdf->SetFont('DejaVu', '', 10);
         $pdf->MultiCell(182, 5, 'Contact  ' . $row['contact']);
         $pdf->MultiCell(182, 5, 'Résidence  ' . $row['residence']);
-        if ($row['transport_option'] === 'none') {
-            $pdf->MultiCell(182, 5, 'Sans transport');
-        } elseif (isset(RI_RADAH_TRANSPORT[$row['transport_option'] ?? ''])) {
-            $pdf->MultiCell(182, 5, 'Transport  ' . ri_rsvp_transport_label($row['transport_option']));
-        }
+        $pdf->MultiCell(182, 5, 'Transport  ' . ri_rsvp_transport_label($row['transport_option']));
         $pdf->SetTextColor(80, 96, 121);
         $status = $row['contacted_at'] ? 'Contacté' : 'À contacter';
         $pdf->Cell(182, 6, ri_date($row['registered_at']) . ' · ' . ri_rsvp_attendance_label($row['attendance']) . ' · ' . $status, 'B', 1);
@@ -75,7 +76,8 @@ function ri_download_rsvp_pdf(PDOStatement $registrations, array $statistics): n
     $content = $pdf->Output('S');
     header('Cache-Control: private, no-store');
     header('Content-Type: application/pdf');
-    header('Content-Disposition: attachment; filename="inscriptions-radah.pdf"');
+    $filename = 'inscriptions-radah' . ($trip === 'all' ? '' : '-' . $trip) . '.pdf';
+    header('Content-Disposition: attachment; filename="' . $filename . '"');
     echo $content;
     exit;
 }

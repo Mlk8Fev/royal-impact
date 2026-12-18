@@ -2,6 +2,14 @@
 declare(strict_types=1);
 
 const RI_INVITATION_PATH = 'inscription-radah';
+const RI_RADAH_TRANSPORT_OPEN = false;
+const RI_RADAH_TRIP_FILTERS = [
+    'all' => 'Tous les participants',
+    'aller-simple' => 'Aller simple',
+    'aller-retour' => 'Aller-retour',
+    'retour-simple' => 'Retour simple',
+    'sans-transport' => 'Sans réservation',
+];
 const RI_RADAH_TRANSPORT = [
     'feh-kesse' => ['Feh Kessé', 'Aller-retour', 2500],
     'palmeraie' => ['Palmeraie, après barrage', 'Aller-retour', 2000],
@@ -23,8 +31,17 @@ function ri_rsvp_transport_ready(PDO $db): bool
     }
 }
 
-function ri_rsvp_transport_label(string $key): string
+function ri_rsvp_transport_label(?string $key): string
 {
+    if ($key === null || $key === 'none') {
+        return 'Sans réservation';
+    }
+    if ($key === 'aller-simple') {
+        return 'Aller simple';
+    }
+    if (!isset(RI_RADAH_TRANSPORT[$key])) {
+        return 'Trajet non renseigné';
+    }
     [$departure, $trip, $amount] = RI_RADAH_TRANSPORT[$key];
     return $departure . ' · ' . $trip . ' · ' . number_format($amount, 0, ',', ' ') . ' FCFA';
 }

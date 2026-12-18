@@ -547,6 +547,46 @@ button.admin-nav-link { width: 100%; cursor: pointer; }
   font-size: 0.85rem;
 }
 
+.rsvp-filter-bar {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--glass-b);
+  border-radius: var(--r-l);
+  background: #fff;
+}
+
+.rsvp-filter-bar h2 {
+  margin: 0 0 0.7rem;
+  font: 700 0.9rem/1.4 var(--body);
+}
+
+.rsvp-trip-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.admin-page .rsvp-trip-filters a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.65rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--glass-b);
+  border-radius: var(--r-s);
+  color: var(--admin-ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.admin-page .rsvp-trip-filters a:hover { background: var(--navy-3); }
+
+.admin-page .rsvp-trip-filters a[aria-current] {
+  border-color: var(--admin-accent);
+  background: var(--admin-accent);
+  color: #fff;
+}
+
 .rsvp-stats {
   display: flex;
   flex-wrap: wrap;
